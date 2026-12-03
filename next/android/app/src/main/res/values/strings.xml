@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">СметаПро</string>
+    <string name="title_activity_main">СметаПро</string>
+    <string name="package_name">ru.smetapro.app</string>
+    <string name="custom_url_scheme">ru.smetapro.app</string>
+</resources>

@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/*
+ * Дизайн-токены. Темы переключаются атрибутом data-theme на <html>.
+ * Все компоненты используют только семантические цвета, поэтому смена
+ * направления — это смена одного атрибута, а не правка классов.
+ */
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-sunken: var(--c-sunken);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-strong: var(--c-accent-strong);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-success: var(--c-success);
+  --color-success-soft: var(--c-success-soft);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-warning: var(--c-warning);
+  --color-warning-soft: var(--c-warning-soft);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-numeric);
+  --radius-card: var(--r-card);
+  --radius-control: var(--r-control);
+  --shadow-card: var(--sh-card);
+  --shadow-pop: var(--sh-pop);
+}
+
+/* 1. «Тихий холод» — прохладная светлая тема, читается на солнце. */
+:root,
+[data-theme="paper"] {
+  --c-canvas: #f5f7f8;
+  --c-surface: #fbfcfc;
+  --c-raised: #ffffff;
+  --c-sunken: #e9edef;
+  --c-ink: #151a1d;
+  --c-muted: #536068;
+  --c-subtle: #65727a;
+  --c-line: #d8e0e4;
+  --c-line-strong: #b5c1c7;
+  --c-accent: #0f6b78;
+  --c-accent-ink: #ffffff;
+  --c-accent-strong: #0a4a54;
+  --c-accent-soft: #dcf0f2;
+  --c-success: #1f6b47;
+  --c-success-soft: #ddefe5;
+  --c-danger: #a32a1d;
+  --c-danger-soft: #f9e2de;
+  --c-warning: #7a4a00;
+  --c-warning-soft: #f7ecd2;
+  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --r-card: 18px;
+  --r-control: 12px;
+  --sh-card: 0 1px 0 rgb(21 26 29 / 4%), 0 10px 30px rgb(21 26 29 / 7%);
+  --sh-pop: 0 24px 60px rgb(21 26 29 / 18%);
+  --grid-image: none;
+}
+
+/* 2. «Тихая ночь» — та же логика, но для тёмного времени. */
+[data-theme="dusk"] {
+  --c-canvas: #101619;
+  --c-surface: #161e22;
+  --c-raised: #1e272c;
+  --c-sunken: #0a0f12;
+  --c-ink: #e6edf0;
+  --c-muted: #aab7be;
+  --c-subtle: #88969e;
+  --c-line: #232c31;
+  --c-line-strong: #3d4a51;
+  --c-accent: #6ed6df;
+  --c-accent-ink: #062327;
+  --c-accent-strong: #a7f0f4;
+  --c-accent-soft: #143137;
+  --c-success: #7fd3aa;
+  --c-success-soft: #173128;
+  --c-danger: #ff9e94;
+  --c-danger-soft: #3a1b18;
+  --c-warning: #ffd08a;
+  --c-warning-soft: #3a2b12;
+  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --r-card: 18px;
+  --r-control: 12px;
+  --sh-card: 0 1px 0 rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 35%);
+  --sh-pop: 0 24px 60px rgb(0 0 0 / 55%);
+  --grid-image: none;
+}
+
+/* 3. «Графит» — тёмный инструмент с сигнальным лаймом и плотной сеткой. */
+[data-theme="graphite"] {
+  --c-canvas: #0a0c0f;
+  --c-surface: #11151a;
+  --c-raised: #181e25;
+  --c-sunken: #06080a;
+  --c-ink: #e9eff4;
+  --c-muted: #a1adb8;
+  --c-subtle: #8a96a2;
+  --c-line: #242d36;
+  --c-line-strong: #38434f;
+  --c-accent: #d8ff4a;
+  --c-accent-ink: #131803;
+  --c-accent-strong: #e7ff8a;
+  --c-accent-soft: #252e10;
+  --c-success: #62d6a0;
+  --c-success-soft: #122b21;
+  --c-danger: #ff7a70;
+  --c-danger-soft: #351715;
+  --c-warning: #ffc857;
+  --c-warning-soft: #33260f;
+  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --r-card: 10px;
+  --r-control: 8px;
+  --sh-card: 0 1px 0 rgb(255 255 255 / 3%), 0 14px 34px rgb(0 0 0 / 45%);
+  --sh-pop: 0 24px 60px rgb(0 0 0 / 60%);
+  --grid-image: none;
+}
+
+/* 4. «Чертёж» — тёмно-синий, циан, техническая сетка и почти прямые углы. */
+[data-theme="blueprint"] {
+  --c-canvas: #05141f;
+  --c-surface: #081e2c;
+  --c-raised: #0b2739;
+  --c-sunken: #03101a;
+  --c-ink: #e3f3ff;
+  --c-muted: #9fbacb;
+  --c-subtle: #8aa6b7;
+  --c-line: #153a50;
+  --c-line-strong: #245a78;
+  --c-accent: #3cc8ff;
+  --c-accent-ink: #04202e;
+  --c-accent-strong: #8be0ff;
+  --c-accent-soft: #0b3549;
+  --c-success: #4fd69c;
+  --c-success-soft: #0d2f24;
+  --c-danger: #ff8a9a;
+  --c-danger-soft: #351a22;
+  --c-warning: #ffc861;
+  --c-warning-soft: #33280f;
+  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --r-card: 6px;
+  --r-control: 4px;
+  --sh-card: 0 0 0 1px rgb(60 200 255 / 6%), 0 12px 30px rgb(0 0 0 / 50%);
+  --sh-pop: 0 24px 60px rgb(0 0 0 / 65%);
+  --grid-image:
+    linear-gradient(rgb(60 200 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(60 200 255 / 5%) 1px, transparent 1px);
+}
+
+html {
+  background: var(--c-canvas);
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--c-canvas);
+  background-image: var(--grid-image);
+  background-size: 24px 24px;
+  color: var(--c-ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* Android/iOS edge-to-edge: Capacitor отдаёт --safe-area-inset-*, браузер — env(). */
+.safe-top {
+  padding-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override animations */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override animations */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override animations */
+    transition-duration: 0.01ms !important;
+  }
+}

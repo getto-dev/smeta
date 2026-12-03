@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+:root {
+  --mobile-header-height: 57px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  min-height: 100%;
+  background: #020617;
+}
+
+body {
+  min-height: 100dvh;
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@supports (content-visibility: auto) {
+  div[class~="shadow-xl"][class~="bg-slate-900"][class~="rounded-2xl"] > div[class*="overflow-y-auto"][class*="min-h-[300px]"] > * {
+    content-visibility: auto;
+    contain-intrinsic-size: 96px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-screen-inset {
+    padding-top: var(--safe-area-top);
+  }
+
+  .mobile-tabs-sticky {
+    top: calc(var(--mobile-header-height) + var(--safe-area-top));
+  }
+
+  .mobile-bottom-safe {
+    padding-bottom: calc(var(--safe-area-bottom) + 0.75rem);
+  }
+
+  .mobile-scroll-safe {
+    scroll-padding-bottom: calc(var(--safe-area-bottom) + 6rem);
+  }
+}
+
+@media (max-width: 1023px) {
+  input, textarea, select, button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input, textarea, select {
+    scroll-margin-top: 5rem;
+    scroll-margin-bottom: 8rem;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  .mobile-modal-scroll {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 360px) {
+  .mobile-tabs-sticky {
+    padding: 0.375rem;
+  }
+
+  .mobile-tabs-sticky button {
+    font-size: 0.7rem;
+  }
+
+  .mobile-bottom-safe {
+    gap: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .landscape-compact {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .landscape-no-min-height {
+    min-height: 0 !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+}

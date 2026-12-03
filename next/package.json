@@ -1,0 +1,53 @@
+{
+  "name": "smeta-next",
+  "version": "3.3.3",
+  "private": true,
+  "type": "module",
+  "description": "СметаПро 2 — новый каркас на современном стеке (Phase 0)",
+  "scripts": {
+    "dev": "vite --port=3000",
+    "build": "vite build",
+    "build:local": "vite build --mode local",
+    "preview": "vite preview --port=4173",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:android": "vite build --mode native",
+    "sync:android": "npm run build:android && cap sync android",
+    "android:debug": "npm run sync:android && cd android && gradlew.bat assembleDebug",
+    "android:release": "npm run sync:android && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.0",
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "dexie": "4.4.7",
+    "lucide-react": "^1.86.0",
+    "pdf-lib": "^1.17.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@capacitor/cli": "^9.0.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fast-check": "4.11.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  }
+}

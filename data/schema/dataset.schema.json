@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/getto-dev/smeta/main/data/schema/dataset.schema.json",
+  "title": "SmetaPro data schema router",
+  "oneOf": [
+    {"$ref": "./index.schema.json"},
+    {"$ref": "./manifest.schema.json"},
+    {"$ref": "./categories.schema.json"},
+    {"$ref": "./catalog.schema.json"},
+    {"$ref": "./synonyms.schema.json"},
+    {"$ref": "./config.schema.json"}
+  ]
+}

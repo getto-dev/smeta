@@ -1,0 +1,53 @@
+name: Next app CI
+
+on:
+  push:
+    paths:
+      - 'next/**'
+      - '.github/workflows/next.yml'
+  pull_request:
+    paths:
+      - 'next/**'
+      - '.github/workflows/next.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: next/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify Pages output
+        run: |
+          test -s dist/index.html
+          grep -q '/smeta/' dist/manifest.webmanifest
+          test -f dist/pwa-192x192.png
+          test -f dist/sw.js
