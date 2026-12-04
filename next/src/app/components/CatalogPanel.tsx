@@ -1,13 +1,4 @@
-import {
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Plus,
-  Search,
-  Settings2,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ChevronUp, Plus, Search, Settings2, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button, EmptyState, Field, IconButton, SegmentedControl, Sheet } from '../../design';
@@ -409,19 +400,16 @@ export function CatalogPanel({
               <SlidersHorizontal className="h-5 w-5" />
             </IconButton>
           </div>
-          <div className="flex items-center justify-between gap-2 pb-1 pt-1">
-            <button
-              type="button"
-              onClick={() => setFilterOpen(true)}
-              className="flex min-w-0 items-center gap-1.5 text-left"
-            >
+          <div className="flex min-h-7 items-center justify-between gap-2 pb-1 pt-1">
+            <div className="flex min-w-0 items-center gap-1.5 text-left">
               <span className="text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-subtle">
                 Каталог
               </span>
               <span className="truncate text-[0.8125rem] font-semibold text-ink">{catalog.name}</span>
-              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-subtle" />
-            </button>
-            <span className="shrink-0 text-[0.6875rem] text-subtle">{visibleItems.length} поз.</span>
+            </div>
+            <span className="shrink-0 text-[0.6875rem] text-subtle">
+              {isSuggesting ? `Подсказки · ${visibleItems.length}` : `Найдено ${visibleItems.length}`}
+            </span>
           </div>
           <div className="relative -mx-1 min-w-0">
             <div className="flex gap-1.5 overflow-x-auto px-1 pb-1 pr-8 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -444,11 +432,6 @@ export function CatalogPanel({
               ))}
             </div>
           ) : null}
-          <div className="flex h-7 items-center text-[0.6875rem] text-subtle">
-            <span>
-              {isSuggesting ? `Подсказки · ${visibleItems.length}` : `Найдено ${visibleItems.length}`}
-            </span>
-          </div>
         </div>
         {list}
         {estimateCount > 0 ? (

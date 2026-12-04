@@ -4,8 +4,8 @@ export type ThemeId = 'paper' | 'dusk' | 'graphite' | 'blueprint';
 export type ThemePreference = 'auto' | 'paper' | 'dusk';
 
 export const THEME_COLORS: Record<ThemeId, string> = {
-  paper: '#ffffff',
-  dusk: '#0a0a0a',
+  paper: '#f3f6fa',
+  dusk: '#0b1220',
   graphite: '#0a0c0f',
   blueprint: '#05141f',
 };

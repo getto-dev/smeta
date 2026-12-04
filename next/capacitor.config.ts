@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'СметаПро',
   webDir: 'dist',
   android: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f3f6fa',
     allowMixedContent: false,
     captureInput: true,
     webContentsDebuggingEnabled: false,
@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 500,
       launchAutoHide: true,
-      backgroundColor: '#ffffff',
+      backgroundColor: '#f3f6fa',
       androidScaleType: 'CENTER_CROP',
       showSpinner: false,
       splashFullScreen: false,

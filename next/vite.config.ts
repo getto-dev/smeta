@@ -39,8 +39,8 @@ export default defineConfig(({ mode }) => {
                 start_url: base,
                 scope: base,
                 display: 'standalone',
-                theme_color: '#ffffff',
-                background_color: '#ffffff',
+                theme_color: '#f3f6fa',
+                background_color: '#f3f6fa',
                 categories: ['business', 'productivity'],
                 icons: [
                   { src: `${base}pwa-192x192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },

@@ -57,18 +57,18 @@
 /* 1. «Тихий холод» — прохладная светлая тема, читается на солнце. */
 :root,
 [data-theme="paper"] {
-  --c-canvas: #ffffff;
+  --c-canvas: #f3f6fa;
   --c-surface: #ffffff;
   --c-raised: #ffffff;
-  --c-sunken: #f5f5f5;
-  --c-ink: #0a0a0a;
-  --c-muted: #737373;
-  --c-subtle: #8a8a8a;
-  --c-line: #e5e5e5;
-  --c-line-strong: #d4d4d4;
-  --c-accent: #4f46e5;
-  --c-accent-ink: #ffffff;
-  --c-accent-strong: #4338ca;
+  --c-sunken: #e8eef6;
+  --c-ink: #0f172a;
+  --c-muted: #64748b;
+  --c-subtle: #7b8798;
+  --c-line: #d5dee9;
+  --c-line-strong: #bdc9d8;
+  --c-accent: #4338ca;
+  --c-accent-ink: #eef2ff;
+  --c-accent-strong: #3730a3;
   --c-accent-soft: #e0e7ff;
   --c-success: #1f6b47;
   --c-success-soft: #ddefe5;
@@ -78,8 +78,8 @@
   --c-warning-soft: #f7ecd2;
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 10px;
-  --r-control: 8px;
+  --r-card: 8px;
+  --r-control: 6px;
   --sh-card: 0 1px 0 rgb(21 26 29 / 4%), 0 10px 30px rgb(21 26 29 / 7%);
   --sh-pop: 0 24px 60px rgb(21 26 29 / 18%);
   --grid-image: none;
@@ -87,18 +87,18 @@
 
 /* 2. «Тихая ночь» — та же логика, но для тёмного времени. */
 [data-theme="dusk"] {
-  --c-canvas: #0a0a0a;
-  --c-surface: #262626;
-  --c-raised: #404040;
-  --c-sunken: #171717;
-  --c-ink: #fafafa;
-  --c-muted: #a3a3a3;
-  --c-subtle: #8a8a8a;
+  --c-canvas: #0b1220;
+  --c-surface: #111b2e;
+  --c-raised: #17233a;
+  --c-sunken: #070d17;
+  --c-ink: #eef2f8;
+  --c-muted: #a7b4c5;
+  --c-subtle: #8494a8;
   --c-line: rgb(255 255 255 / 10%);
   --c-line-strong: rgb(255 255 255 / 18%);
-  --c-accent: #4338ca;
+  --c-accent: #6366f1;
   --c-accent-ink: #eef2ff;
-  --c-accent-strong: #818cf8;
+  --c-accent-strong: #a5b4fc;
   --c-accent-soft: #1e1b4b;
   --c-success: #7fd3aa;
   --c-success-soft: #173128;
@@ -108,8 +108,8 @@
   --c-warning-soft: #3a2b12;
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 10px;
-  --r-control: 8px;
+  --r-card: 8px;
+  --r-control: 6px;
   --sh-card: 0 1px 0 rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 35%);
   --sh-pop: 0 24px 60px rgb(0 0 0 / 55%);
   --grid-image: none;
@@ -138,8 +138,8 @@
   --c-warning-soft: #33260f;
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 10px;
-  --r-control: 8px;
+  --r-card: 8px;
+  --r-control: 6px;
   --sh-card: 0 1px 0 rgb(255 255 255 / 3%), 0 14px 34px rgb(0 0 0 / 45%);
   --sh-pop: 0 24px 60px rgb(0 0 0 / 60%);
   --grid-image: none;
@@ -168,8 +168,8 @@
   --c-warning-soft: #33280f;
   --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 10px;
-  --r-control: 8px;
+  --r-card: 8px;
+  --r-control: 6px;
   --sh-card: 0 0 0 1px rgb(60 200 255 / 6%), 0 12px 30px rgb(0 0 0 / 50%);
   --sh-pop: 0 24px 60px rgb(0 0 0 / 65%);
   --grid-image:
@@ -197,7 +197,7 @@
   --border: var(--c-line);
   --input: var(--c-line);
   --ring: var(--c-accent);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --font-heading: var(--font-ui);
 }
 
