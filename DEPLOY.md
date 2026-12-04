@@ -2,7 +2,7 @@
 
 ## Текущее состояние
 
-- Задеплоено **3.3.3**: темы «Тихий холод / Тихая ночь», поиск с подсказками, старая синяя иконка, fallback Samsung Keyboard.
+- Задеплоено **3.4.0**: темы «Тихий холод / Тихая ночь», поиск с подсказками, Base UI, Sonner, мобильная полировка, старая синяя иконка, fallback Samsung Keyboard.
 - Pages → Source: **GitHub Actions**.
 - Workflows: `Deploy to GitHub Pages`, `Next app CI`, `Release APK`.
 - Legacy-CI корневого приложения 2.0.1/2.3.1 удалён: production — `next/`.
@@ -30,7 +30,7 @@
 
 ## APK
 
-Pages публикует только PWA. APK 3.1.1 лежит в `next/artifacts/smetapro-3.1.1-release.apk`; APK по тегу собирает workflow `Release APK` (нужны secrets с ключом подписи).
+Pages публикует только PWA. Локальный APK 3.4.0 лежит в `next/artifacts/smetapro-3.4.0-release.apk`; APK по тегу собирает workflow `Release APK` (нужны secrets с ключом подписи).
 
 ## Если workflow упал
 

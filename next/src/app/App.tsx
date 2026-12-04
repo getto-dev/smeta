@@ -1,11 +1,14 @@
+import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Toaster } from 'sonner';
 import { Button, Logo } from '../design';
 import type { CatalogSnapshot } from '../domain/catalog';
 import { calculateTotals } from '../domain/estimate';
 import { getEstimateNumber } from '../domain/number';
 import { isNewerVersion } from '../domain/version';
 import { catalogRepository } from '../infrastructure/catalog/catalogRepository';
+import { closeTopBackLayer } from './backLayer';
 import { CatalogPanel } from './components/CatalogPanel';
 import { EstimateDrawer } from './components/EstimateDrawer';
 import { EstimatePanel } from './components/EstimatePanel';
@@ -31,6 +34,27 @@ export function App() {
   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>('idle');
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
   const remoteSnapshot = useRef<CatalogSnapshot | null>(null);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let disposed = false;
+    let removeListener: (() => Promise<void>) | undefined;
+
+    void CapacitorApp.addListener('backButton', () => {
+      if (!closeTopBackLayer()) void CapacitorApp.exitApp();
+    }).then((handle) => {
+      if (disposed) {
+        void handle.remove();
+        return;
+      }
+      removeListener = () => handle.remove();
+    });
+
+    return () => {
+      disposed = true;
+      void removeListener?.();
+    };
+  }, []);
 
   const estimate = useEstimateStore((state) => state.estimate);
   const status = useEstimateStore((state) => state.status);
@@ -222,7 +246,7 @@ export function App() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-canvas text-ink">
         <Logo className="h-16 w-16" />
-        <p className="text-[15px] text-muted">Загружаем каталог…</p>
+        <p className="text-[0.9375rem] text-muted">Загружаем каталог…</p>
       </div>
     );
   }
@@ -232,7 +256,7 @@ export function App() {
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-canvas px-6 text-center text-ink">
         <Logo className="h-16 w-16" />
         <h1 className="text-xl font-bold">Не удалось открыть приложение</h1>
-        <p className="max-w-md text-[14px] leading-6 text-muted">
+        <p className="max-w-md text-[0.875rem] leading-6 text-muted">
           {error ?? storeError ?? 'Попробуйте ещё раз.'}
         </p>
         <Button onClick={() => window.location.reload()}>Перезагрузить</Button>
@@ -309,6 +333,7 @@ export function App() {
       />
 
       <UpdateToast />
+      <Toaster theme="system" position="bottom-center" mobileOffset={{ bottom: 88 }} richColors />
     </div>
   );
 }

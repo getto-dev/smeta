@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="paper">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f7f8" />
     <meta name="description" content="СметаПро — сметы для строительных работ и материалов, офлайн." />
@@ -16,9 +16,9 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <script>
       // До первой отрисовки: системная тёмная тема включает «Тихую ночь».
-      document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dusk'
-        : 'paper';
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dusk' : 'paper';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#101619' : '#f5f7f8');
     </script>
     <title>СметаПро — Строительные сметы</title>
   </head>

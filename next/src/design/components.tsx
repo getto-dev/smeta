@@ -16,7 +16,7 @@ const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
-  md: 'min-h-12 px-4 text-[15px]',
+  md: 'min-h-12 px-4 text-[0.9375rem]',
   lg: 'min-h-[52px] px-5 text-base',
 };
 
@@ -87,7 +87,7 @@ export function Badge({
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-semibold',
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.75rem] font-semibold',
         BADGE_TONES[tone],
         className,
       )}
@@ -106,7 +106,7 @@ export function Card({ className, children }: { className?: string; children: Re
 }
 
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx('text-[13px] font-semibold text-muted', className)}>{children}</p>;
+  return <p className={cx('text-[0.8125rem] font-semibold text-muted', className)}>{children}</p>;
 }
 
 export function Field({
@@ -118,13 +118,13 @@ export function Field({
   const id = useId();
   return (
     <label htmlFor={id} className={cx('block', className)}>
-      <span className="mb-1.5 block text-[13px] font-semibold text-ink">{label}</span>
+      <span className="mb-1.5 block text-[0.8125rem] font-semibold text-ink">{label}</span>
       <input
         id={id}
         className="h-14 w-full rounded-control border border-line bg-raised px-3.5 text-base text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
         {...props}
       />
-      {hint ? <span className="mt-1.5 block text-[13px] leading-5 text-muted">{hint}</span> : null}
+      {hint ? <span className="mt-1.5 block text-[0.8125rem] leading-5 text-muted">{hint}</span> : null}
     </label>
   );
 }
@@ -194,7 +194,7 @@ export function SegmentedControl<T extends string>({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cx(
-              'min-h-12 rounded-[calc(var(--r-control)-4px)] px-3 text-[14px] font-semibold transition',
+              'min-h-12 rounded-[calc(var(--r-control)-4px)] px-3 text-[0.875rem] font-semibold transition',
               active ? 'bg-raised text-ink shadow-card' : 'text-muted hover:text-ink',
             )}
           >
@@ -229,7 +229,7 @@ export function QuantityStepper({
       >
         <Minus className="h-5 w-5" />
       </button>
-      <span className="w-12 text-center font-mono text-[15px] font-semibold tabular-nums text-ink">
+      <span className="min-w-12 whitespace-nowrap px-2 text-center font-mono text-[0.9375rem] font-semibold tabular-nums text-ink">
         {String(value).replace('.', ',')}
       </span>
       <button
@@ -264,16 +264,16 @@ export function CatalogRow({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {tag ? <Badge tone="accent">{tag}</Badge> : null}
-          <h3 className="mt-1.5 text-[16px] font-semibold leading-6 tracking-[-0.01em] text-ink">{name}</h3>
+          <h3 className="mt-1.5 text-[1rem] font-semibold leading-6 tracking-[-0.01em] text-ink">{name}</h3>
           {description ? (
-            <p className="mt-1 max-w-[38rem] text-[14px] leading-6 text-muted">{description}</p>
+            <p className="mt-1 max-w-[38rem] text-[0.875rem] leading-6 text-muted">{description}</p>
           ) : null}
         </div>
         <div className="shrink-0 text-right">
-          <div className="font-mono text-[17px] font-semibold tabular-nums text-ink">
+          <div className="font-mono text-[1.0625rem] font-semibold tabular-nums text-ink">
             {formatMoney(price)}
           </div>
-          <div className="text-[13px] text-subtle">за {unit}</div>
+          <div className="text-[0.8125rem] text-subtle">за {unit}</div>
         </div>
       </div>
       <div className="mt-3 flex justify-end">
@@ -307,12 +307,14 @@ export function EstimateRow({
     <div className="border-b border-line py-3.5 last:border-b-0">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[15px] font-semibold leading-6 text-ink">{name}</p>
-          <p className="mt-1 font-mono text-[13px] tabular-nums text-subtle">
+          <p className="line-clamp-3 text-[0.9375rem] font-semibold leading-6 text-ink" title={name}>
+            {name}
+          </p>
+          <p className="mt-1 font-mono text-[0.8125rem] tabular-nums text-subtle">
             {formatMoney(price)} × {String(quantity).replace('.', ',')} {unit}
           </p>
         </div>
-        <p className="shrink-0 font-mono text-[16px] font-semibold tabular-nums text-ink">
+        <p className="shrink-0 font-mono text-[1rem] font-semibold tabular-nums text-ink">
           {formatMoney(total)}
         </p>
       </div>
@@ -338,11 +340,11 @@ export function TotalsCard({ totals }: { totals: EstimateTotals }) {
     <Card className="shrink-0 overflow-hidden">
       <div className="border-b border-dashed border-line px-5 py-5">
         <SectionLabel>Итого к оплате</SectionLabel>
-        <p className="mt-1.5 font-mono text-[36px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
+        <p className="mt-1.5 font-mono text-[2.25rem] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
           {formatMoney(totals.total)}
         </p>
       </div>
-      <dl className="space-y-2.5 px-5 py-5 text-[15px]">
+      <dl className="space-y-2.5 px-5 py-5 text-[0.9375rem]">
         <div className="flex items-center justify-between gap-3">
           <dt className="text-muted">Работы</dt>
           <dd className="font-mono tabular-nums text-ink">{formatMoney(totals.works)}</dd>
@@ -378,7 +380,7 @@ export function EmptyState({
     <div className="flex flex-col items-center rounded-card border border-dashed border-line-strong bg-surface/60 px-6 py-10 text-center">
       <div className="grid h-14 w-14 place-items-center rounded-full bg-sunken text-subtle">{icon}</div>
       <p className="mt-3 text-base font-semibold text-ink">{title}</p>
-      <p className="mt-1.5 max-w-sm text-[14px] leading-6 text-muted">{description}</p>
+      <p className="mt-1.5 max-w-sm text-[0.875rem] leading-6 text-muted">{description}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );

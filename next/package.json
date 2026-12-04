@@ -1,6 +1,6 @@
 {
   "name": "smeta-next",
-  "version": "3.3.3",
+  "version": "3.4.0",
   "private": true,
   "type": "module",
   "description": "СметаПро 2 — новый каркас на современном стеке (Phase 0)",
@@ -20,7 +20,9 @@
     "android:release": "npm run sync:android && cd android && gradlew.bat assembleRelease"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.0.0",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/share": "^9.0.0",
@@ -32,6 +34,7 @@
     "pdf-lib": "^1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sonner": "^2.0.8",
     "zod": "4.6.7",
     "zustand": "5.1.0"
   },

@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronUp, Plus, Search, Settings2, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
 import { Button, EmptyState, Field, IconButton, SegmentedControl, Sheet } from '../../design';
 import { QuantityStepper } from '../../design/components';
 import type { CatalogItem, CatalogProfile, ProfileMeta } from '../../domain/catalog';
@@ -9,6 +10,8 @@ import { formatMoney, type Kopecks, multiplyMoney, rubles } from '../../domain/m
 import { searchCatalogItems } from '../../domain/search';
 
 type SearchItem = CatalogItem & { profileName?: string };
+
+const shortToastName = (name: string): string => (name.length > 84 ? `${name.slice(0, 83)}…` : name);
 
 const RECENT_SEARCH_KEY = 'smeta-next-recent-searches';
 
@@ -88,7 +91,6 @@ export function CatalogPanel({
   const [filterOpen, setFilterOpen] = useState(false);
   const [pending, setPending] = useState<{ item: CatalogItem; profileName?: string } | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const [toast, setToast] = useState<string | null>(null);
   const [customOpen, setCustomOpen] = useState(false);
   const [customName, setCustomName] = useState('');
   const [customPrice, setCustomPrice] = useState('');
@@ -100,12 +102,6 @@ export function CatalogPanel({
   useEffect(() => {
     queryRef.current = query;
   }, [query]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 2200);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
 
   /**
    * Samsung Keyboard иногда не присылает ни compositionupdate, ни input до пробела.
@@ -199,7 +195,7 @@ export function CatalogPanel({
     if (!pending) return;
     onAdd(pending.item, quantity);
     rememberQuery(query);
-    setToast(`Добавлено: ${pending.item.name}`);
+    toast.success('Добавлено', { description: shortToastName(pending.item.name) });
     setPending(null);
   };
 
@@ -228,7 +224,7 @@ export function CatalogPanel({
         },
         1,
       );
-      setToast(`Добавлено: ${name}`);
+      toast.success('Добавлено', { description: shortToastName(name) });
       setCustomOpen(false);
       setCustomName('');
       setCustomPrice('');
@@ -259,19 +255,19 @@ export function CatalogPanel({
         />
         <span className="sr-only">Добавить в смету: </span>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-[15px] font-medium leading-[19px] text-ink">
+          <p className="line-clamp-2 text-[0.9375rem] font-medium leading-[1.1875rem] text-ink">
             <HighlightedName name={item.name} query={query} />
           </p>
-          <p className="truncate text-[12px] leading-4 text-subtle">
+          <p className="truncate text-[0.75rem] leading-4 text-subtle">
             {item.profileName ? `${item.profileName} · ` : ''}
             {item.category} · {item.unit}
           </p>
         </div>
-        <span className="shrink-0 font-mono text-[14px] font-medium tabular-nums text-ink">
+        <span className="shrink-0 font-mono text-[0.875rem] font-medium tabular-nums text-ink">
           {formatMoney(item.price)}
         </span>
         {current ? (
-          <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full bg-accent-soft px-1.5 font-mono text-[12px] font-semibold text-accent-strong">
+          <span className="grid h-7 min-w-7 shrink-0 place-items-center rounded-full bg-accent-soft px-1.5 font-mono text-[0.75rem] font-semibold text-accent-strong">
             {current}
           </span>
         ) : null}
@@ -311,7 +307,7 @@ export function CatalogPanel({
                   setExpandedKey(suggestionKey);
                   rememberQuery(query);
                 }}
-                className="flex h-11 w-full items-center justify-center gap-1 rounded-control border border-line bg-surface text-[13px] font-semibold text-accent-strong"
+                className="flex h-11 w-full items-center justify-center gap-1 rounded-control border border-line bg-surface text-[0.8125rem] font-semibold text-accent-strong"
               >
                 Показать все {visibleItems.length}
                 <ArrowRight className="h-4 w-4" />
@@ -329,7 +325,7 @@ export function CatalogPanel({
         type="button"
         aria-pressed={categoryId === 'all'}
         onClick={() => setCategoryId('all')}
-        className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[14px] ${
+        className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[0.875rem] ${
           categoryId === 'all'
             ? 'border-accent/30 bg-accent-soft font-semibold text-accent-strong'
             : 'border-line bg-surface font-medium text-muted'
@@ -343,7 +339,7 @@ export function CatalogPanel({
           type="button"
           aria-pressed={categoryId === category.id}
           onClick={() => setCategoryId(category.id)}
-          className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[14px] ${
+          className={`min-h-11 shrink-0 rounded-full border px-3.5 text-[0.875rem] ${
             categoryId === category.id
               ? 'border-accent/30 bg-accent-soft font-semibold text-accent-strong'
               : 'border-line bg-surface font-medium text-muted'
@@ -381,18 +377,18 @@ export function CatalogPanel({
                     }
                   });
                 }}
-                placeholder="Труба, розетка, унитаз"
+                placeholder="Труба, розетка…"
                 aria-label="Поиск по каталогу"
                 enterKeyHint="search"
                 autoComplete="off"
-                className="h-12 w-full rounded-control border border-line bg-raised pl-9 pr-9 text-[15px] text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+                className="h-12 w-full rounded-control border border-line bg-raised pl-9 pr-9 text-base text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
               />
               {query ? (
                 <button
                   type="button"
                   aria-label="Очистить поиск"
                   onClick={() => setQuery('')}
-                  className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-subtle"
+                  className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-subtle"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -408,20 +404,20 @@ export function CatalogPanel({
           </div>
           {!query.trim() && recentQueries.length ? (
             <div className="flex h-8 items-center gap-1.5 overflow-x-auto">
-              <span className="shrink-0 text-[11px] text-subtle">Недавние:</span>
+              <span className="shrink-0 text-[0.6875rem] text-subtle">Недавние:</span>
               {recentQueries.map((recent) => (
                 <button
                   key={recent}
                   type="button"
                   onClick={() => setQuery(recent)}
-                  className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] text-muted"
+                  className="shrink-0 rounded-full border border-line bg-surface px-2.5 py-0.5 text-[0.6875rem] text-muted"
                 >
                   {recent}
                 </button>
               ))}
             </div>
           ) : null}
-          <div className="flex h-7 items-center text-[11px] text-subtle">
+          <div className="flex h-7 items-center text-[0.6875rem] text-subtle">
             <span>
               {isSuggesting ? `Подсказки · ${visibleItems.length}` : `Найдено ${visibleItems.length}`}
             </span>
@@ -442,8 +438,10 @@ export function CatalogPanel({
               onClick={onOpenEstimate}
               className="flex h-12 w-full items-center gap-2 rounded-full border border-line bg-surface px-4 shadow-pop"
             >
-              <span className="text-[12px] text-muted">Смета · {estimateCount} поз.</span>
-              <span className="ml-auto font-mono text-[15px] font-semibold tabular-nums text-ink">
+              <span className="min-w-0 truncate text-[0.75rem] text-muted max-[359px]:hidden">
+                Смета · {estimateCount} поз.
+              </span>
+              <span className="ml-auto shrink-0 whitespace-nowrap font-mono text-[clamp(0.8125rem,4vw,0.9375rem)] font-semibold tabular-nums text-ink">
                 {formatMoney(estimateTotal)}
               </span>
               <ChevronUp className="h-4 w-4 text-subtle" />
@@ -457,7 +455,7 @@ export function CatalogPanel({
         <aside className="flex w-72 shrink-0 flex-col border-r border-line bg-surface/40">
           <div className="flex items-center gap-2 border-b border-line px-4 py-3">
             <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-8 w-8" />
-            <span className="text-[15px] font-bold text-ink">СметаПро</span>
+            <span className="text-[0.9375rem] font-bold text-ink">СметаПро</span>
           </div>
           <div className="space-y-2 border-b border-line p-3">
             <div className="relative">
@@ -481,7 +479,7 @@ export function CatalogPanel({
                 }}
                 placeholder="Поиск"
                 aria-label="Поиск по каталогу"
-                className="h-11 w-full rounded-control border border-line bg-raised pl-9 pr-3 text-[14px] text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+                className="h-11 w-full rounded-control border border-line bg-raised pl-9 pr-3 text-[0.875rem] text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
               />
             </div>
             <label className="block">
@@ -489,7 +487,7 @@ export function CatalogPanel({
               <select
                 value={profileId}
                 onChange={(event) => onProfileChange(event.target.value)}
-                className="h-10 w-full rounded-control border border-line bg-raised px-2.5 text-[13px] font-semibold text-ink focus:border-accent focus:outline-none"
+                className="h-10 w-full rounded-control border border-line bg-raised px-2.5 text-[0.8125rem] font-semibold text-ink focus:border-accent focus:outline-none"
               >
                 {profiles.map((profile) => (
                   <option key={profile.id} value={profile.id}>
@@ -500,33 +498,33 @@ export function CatalogPanel({
             </label>
           </div>
           <div className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2">
-            <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-subtle">
+            <p className="px-2 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-subtle">
               Разделы
             </p>
             <button
               type="button"
               onClick={() => setCategoryId('all')}
-              className={`flex h-9 w-full items-center justify-between rounded-control px-2 text-[13px] ${
+              className={`flex h-11 w-full items-center justify-between rounded-control px-2 text-[0.8125rem] ${
                 categoryId === 'all'
                   ? 'bg-accent-soft font-semibold text-accent-strong'
                   : 'text-muted hover:bg-sunken'
               }`}
             >
-              Все разделы <span className="text-[10px]">{catalog.items.length}</span>
+              Все разделы <span className="text-[0.625rem]">{catalog.items.length}</span>
             </button>
             {catalog.categories.map((category) => (
               <button
                 key={category.id}
                 type="button"
                 onClick={() => setCategoryId(category.id)}
-                className={`flex h-9 w-full items-center justify-between rounded-control px-2 text-left text-[13px] ${
+                className={`flex h-11 w-full items-center justify-between rounded-control px-2 text-left text-[0.8125rem] ${
                   categoryId === category.id
                     ? 'bg-accent-soft font-semibold text-accent-strong'
                     : 'text-muted hover:bg-sunken'
                 }`}
               >
                 <span className="truncate">{category.name}</span>
-                <span className="shrink-0 text-[10px]">{categoryCounts.get(category.id) ?? 0}</span>
+                <span className="shrink-0 text-[0.625rem]">{categoryCounts.get(category.id) ?? 0}</span>
               </button>
             ))}
           </div>
@@ -540,11 +538,13 @@ export function CatalogPanel({
               onClick={onOpenEstimate}
               className="w-full rounded-card border border-line bg-surface p-3 text-left shadow-card transition hover:border-line-strong"
             >
-              <p className="text-[11px] text-subtle">Смета № {estimateNumber}</p>
-              <p className="mt-0.5 font-mono text-[20px] font-semibold tabular-nums text-ink">
+              <p className="text-[0.6875rem] text-subtle">Смета № {estimateNumber}</p>
+              <p className="mt-0.5 font-mono text-[1.25rem] font-semibold tabular-nums text-ink">
                 {formatMoney(estimateTotal)}
               </p>
-              <p className="text-[11px] text-muted">{estimateCount ? `${estimateCount} поз.` : 'пусто'}</p>
+              <p className="text-[0.6875rem] text-muted">
+                {estimateCount ? `${estimateCount} поз.` : 'пусто'}
+              </p>
             </button>
             <Button variant="ghost" className="w-full justify-start" onClick={onOpenSettings}>
               <Settings2 className="h-4 w-4" />
@@ -553,7 +553,7 @@ export function CatalogPanel({
           </div>
         </aside>
         <main className="flex min-w-0 flex-1 flex-col">
-          <div className="flex h-10 shrink-0 items-center gap-3 border-b border-line px-4 text-[12px] text-muted">
+          <div className="flex h-10 shrink-0 items-center gap-3 border-b border-line px-4 text-[0.75rem] text-muted">
             <span>
               {isSuggesting ? `Подсказки · ${visibleItems.length}` : `Найдено ${visibleItems.length}`} ·{' '}
               {catalog.name}
@@ -563,16 +563,6 @@ export function CatalogPanel({
           {list}
         </main>
       </div>
-
-      {toast ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="pointer-events-none absolute bottom-20 left-1/2 z-20 -translate-x-1/2 rounded-full border border-success/30 bg-success-soft px-4 py-2 text-[13px] font-semibold text-success shadow-card"
-        >
-          {toast}
-        </div>
-      ) : null}
 
       <Sheet
         open={Boolean(pending)}
@@ -585,11 +575,11 @@ export function CatalogPanel({
         {pending ? (
           <div className="space-y-5">
             {pending.item.description ? (
-              <p className="text-[14px] leading-6 text-muted">{pending.item.description}</p>
+              <p className="text-[0.875rem] leading-6 text-muted">{pending.item.description}</p>
             ) : null}
             <div className="flex items-center justify-between gap-4 rounded-card border border-line bg-raised p-4">
               <div>
-                <p className="text-[13px] text-muted">Цена за {pending.item.unit}</p>
+                <p className="text-[0.8125rem] text-muted">Цена за {pending.item.unit}</p>
                 <p className="font-mono text-xl font-semibold tabular-nums text-ink">
                   {formatMoney(pending.item.price)}
                 </p>
@@ -597,8 +587,8 @@ export function CatalogPanel({
               <QuantityStepper value={quantity} onChange={setQuantity} />
             </div>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="text-[15px] text-muted">Сумма</span>
-              <span className="font-mono text-[28px] font-semibold tabular-nums text-ink">
+              <span className="text-[0.9375rem] text-muted">Сумма</span>
+              <span className="font-mono text-[1.75rem] font-semibold tabular-nums text-ink">
                 {formatMoney(multiplyMoney(pending.item.price, quantity))}
               </span>
             </div>
@@ -618,14 +608,14 @@ export function CatalogPanel({
       >
         <div className="space-y-4">
           <div>
-            <p className="mb-1.5 text-[13px] font-semibold text-ink">Профиль</p>
+            <p className="mb-1.5 text-[0.8125rem] font-semibold text-ink">Профиль</p>
             <div className="grid grid-cols-2 gap-2">
               {profiles.map((profile) => (
                 <button
                   key={profile.id}
                   type="button"
                   onClick={() => onProfileChange(profile.id)}
-                  className={`min-h-11 rounded-control border px-2 text-[13px] ${
+                  className={`min-h-11 rounded-control border px-2 text-[0.8125rem] ${
                     profile.id === profileId
                       ? 'border-accent/30 bg-accent-soft font-semibold text-accent-strong'
                       : 'border-line bg-surface text-muted'
@@ -637,12 +627,12 @@ export function CatalogPanel({
             </div>
           </div>
           <div>
-            <p className="mb-1.5 text-[13px] font-semibold text-ink">Раздел</p>
+            <p className="mb-1.5 text-[0.8125rem] font-semibold text-ink">Раздел</p>
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={() => setCategoryId('all')}
-                className={`min-h-10 rounded-full border px-3 text-[13px] ${
+                className={`min-h-10 rounded-full border px-3 text-[0.8125rem] ${
                   categoryId === 'all'
                     ? 'border-accent/30 bg-accent-soft font-semibold text-accent-strong'
                     : 'border-line text-muted'
@@ -655,7 +645,7 @@ export function CatalogPanel({
                   key={category.id}
                   type="button"
                   onClick={() => setCategoryId(category.id)}
-                  className={`min-h-10 rounded-full border px-3 text-[13px] ${
+                  className={`min-h-10 rounded-full border px-3 text-[0.8125rem] ${
                     categoryId === category.id
                       ? 'border-accent/30 bg-accent-soft font-semibold text-accent-strong'
                       : 'border-line text-muted'
@@ -704,6 +694,7 @@ export function CatalogPanel({
           <Field
             label="Название"
             value={customName}
+            maxLength={160}
             onChange={(event) => setCustomName(event.target.value)}
             placeholder="Например: демонтаж старой ванны"
             autoFocus
@@ -719,12 +710,13 @@ export function CatalogPanel({
             <Field
               label="Единица"
               value={customUnit}
+              maxLength={24}
               onChange={(event) => setCustomUnit(event.target.value)}
               placeholder="шт"
             />
           </div>
           <div>
-            <p className="mb-1.5 text-[13px] font-semibold text-ink">Тип</p>
+            <p className="mb-1.5 text-[0.8125rem] font-semibold text-ink">Тип</p>
             <SegmentedControl
               label="Тип позиции"
               options={[
@@ -736,7 +728,7 @@ export function CatalogPanel({
             />
           </div>
           {customError ? (
-            <p role="alert" className="text-[13px] font-medium text-danger">
+            <p role="alert" className="text-[0.8125rem] font-medium text-danger">
               {customError}
             </p>
           ) : null}

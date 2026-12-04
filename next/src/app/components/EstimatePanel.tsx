@@ -102,15 +102,15 @@ export function EstimatePanel({
       <Card className="shrink-0 px-3 py-2">
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-semibold text-ink">
+            <p className="truncate text-[0.8125rem] font-semibold text-ink">
               № {getEstimateNumber(estimate)} · {estimate.customer || 'заказчик не указан'}
             </p>
-            <p className="text-[11px] text-subtle">{formatDate(estimate.date)}</p>
+            <p className="text-[0.6875rem] text-subtle">{formatDate(estimate.date)}</p>
           </div>
           <Badge tone={SAVE_TONE[saveStatus]}>{SAVE_LABEL[saveStatus]}</Badge>
           <Button
             variant="secondary"
-            className="min-h-10 px-2.5 text-[12px]"
+            className="min-h-10 px-2.5 text-[0.75rem]"
             onClick={() => setDetailsOpen(true)}
           >
             <Pencil className="h-4 w-4" />
@@ -120,30 +120,29 @@ export function EstimatePanel({
       </Card>
 
       <Card className="shrink-0 p-3">
-        <div className="flex items-end justify-between gap-3">
-          <div>
-            <SectionLabel>Итого к оплате</SectionLabel>
-            <p className="mt-0.5 font-mono text-[26px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-ink">
-              {formatMoney(totals.total)}
-            </p>
-          </div>
-          <div className="space-y-0.5 text-right text-[11px] leading-4 text-muted">
-            <p>
-              Работы <span className="font-mono tabular-nums text-ink">{formatMoney(totals.works)}</span>
-            </p>
-            <p>
-              Материалы{' '}
-              <span className="font-mono tabular-nums text-ink">{formatMoney(totals.materials)}</span>
-            </p>
-            <p>
-              Скидка{' '}
-              <span className="font-mono tabular-nums text-accent-strong">
-                {totals.discount > 0 ? '−' : ''}
-                {formatMoney(totals.discount)}
-              </span>
-            </p>
-          </div>
+        <div className="min-w-0">
+          <SectionLabel>Итого к оплате</SectionLabel>
+          <p className="mt-1 max-w-full break-words font-mono text-[clamp(1.25rem,7vw,1.875rem)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-ink">
+            {formatMoney(totals.total)}
+          </p>
         </div>
+        <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-[0.75rem] leading-5">
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-muted">Работы</dt>
+            <dd className="font-mono tabular-nums text-ink">{formatMoney(totals.works)}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-muted">Материалы</dt>
+            <dd className="font-mono tabular-nums text-ink">{formatMoney(totals.materials)}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <dt className="text-muted">Скидка {String(totals.discountPercent).replace('.', ',')}%</dt>
+            <dd className="font-mono tabular-nums text-accent-strong">
+              {totals.discount > 0 ? '−' : ''}
+              {formatMoney(totals.discount)}
+            </dd>
+          </div>
+        </dl>
       </Card>
 
       <Card className="shrink-0 px-4 py-2">
@@ -175,7 +174,7 @@ export function EstimatePanel({
       <Card className="shrink-0 p-4">
         <div className="flex items-center justify-between gap-3">
           <SectionLabel>Скидка на работы</SectionLabel>
-          <span className="font-mono text-[15px] font-semibold tabular-nums text-ink">
+          <span className="font-mono text-[0.9375rem] font-semibold tabular-nums text-ink">
             {String(totals.discountPercent).replace('.', ',')}%
           </span>
         </div>
@@ -195,7 +194,7 @@ export function EstimatePanel({
               onChange={(event) => onDiscount(Number(event.target.value))}
               className="h-12 w-24 rounded-control border border-line bg-raised pl-3 pr-8 text-center font-mono text-base tabular-nums text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
             />
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-muted">
+            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[0.8125rem] text-muted">
               %
             </span>
           </div>
@@ -209,7 +208,7 @@ export function EstimatePanel({
               {percent}%
             </Button>
           ))}
-          <span className="text-[13px] text-muted">Скидка уменьшает только работы.</span>
+          <span className="text-[0.8125rem] text-muted">Скидка уменьшает только работы.</span>
         </div>
       </Card>
 
@@ -217,7 +216,7 @@ export function EstimatePanel({
         <div
           role="status"
           aria-live="polite"
-          className="flex shrink-0 items-center justify-between gap-3 rounded-card border border-accent/25 bg-accent-soft px-4 py-3 text-[13px] text-accent-strong"
+          className="flex shrink-0 items-center justify-between gap-3 rounded-card border border-accent/25 bg-accent-soft px-4 py-3 text-[0.8125rem] text-accent-strong"
         >
           <span>Позиция удалена</span>
           <Button variant="secondary" onClick={onUndo}>
@@ -230,7 +229,7 @@ export function EstimatePanel({
       {pdfError ? (
         <p
           role="alert"
-          className="shrink-0 rounded-control border border-danger/30 bg-danger-soft px-3 py-2 text-[13px] text-danger"
+          className="shrink-0 rounded-control border border-danger/30 bg-danger-soft px-3 py-2 text-[0.8125rem] text-danger"
         >
           {pdfError}
         </p>
@@ -268,12 +267,12 @@ export function EstimatePanel({
             onChange={(event) => setEditPrice(event.target.value)}
           />
           <div className="flex items-center justify-between gap-3 rounded-card border border-line bg-raised p-4">
-            <span className="text-[15px] text-ink">Количество</span>
+            <span className="text-[0.9375rem] text-ink">Количество</span>
             <QuantityStepper value={editQuantity} onChange={setEditQuantity} />
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-[15px] text-muted">Сумма</span>
-            <span className="font-mono text-[24px] font-semibold tabular-nums text-ink">
+            <span className="text-[0.9375rem] text-muted">Сумма</span>
+            <span className="font-mono text-[1.5rem] font-semibold tabular-nums text-ink">
               {(() => {
                 const amount = Number(editPrice.replace(/\s/g, '').replace(',', '.'));
                 return Number.isFinite(amount) && amount >= 0
@@ -283,7 +282,7 @@ export function EstimatePanel({
             </span>
           </div>
           {editError ? (
-            <p role="alert" className="text-[13px] font-medium text-danger">
+            <p role="alert" className="text-[0.8125rem] font-medium text-danger">
               {editError}
             </p>
           ) : null}
@@ -303,17 +302,20 @@ export function EstimatePanel({
           <Field
             label="Название"
             value={estimate.title}
+            maxLength={120}
             onChange={(event) => onDetails({ title: event.target.value })}
           />
           <Field
             label="Заказчик"
             value={estimate.customer}
+            maxLength={120}
             onChange={(event) => onDetails({ customer: event.target.value })}
             placeholder="Имя или организация"
           />
           <Field
             label="Организация"
             value={estimate.companyName}
+            maxLength={120}
             onChange={(event) => onDetails({ companyName: event.target.value })}
             placeholder="Исполнитель"
           />
@@ -327,18 +329,21 @@ export function EstimatePanel({
             label="Телефон"
             type="tel"
             value={estimate.phone ?? ''}
+            maxLength={32}
             onChange={(event) => onDetails({ phone: event.target.value })}
             placeholder="+7 ..."
           />
           <Field
             label="Адрес"
             value={estimate.address ?? ''}
+            maxLength={240}
             onChange={(event) => onDetails({ address: event.target.value })}
             placeholder="Объект"
           />
           <Field
             label="Примечание"
             value={estimate.notes ?? ''}
+            maxLength={1000}
             onChange={(event) => onDetails({ notes: event.target.value })}
           />
           <Button size="lg" className="w-full" onClick={() => setDetailsOpen(false)}>

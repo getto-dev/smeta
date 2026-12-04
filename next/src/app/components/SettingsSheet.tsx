@@ -61,14 +61,16 @@ export function SettingsSheet({
           <div className="flex items-start justify-between gap-3">
             <div>
               <SectionLabel>База каталога</SectionLabel>
-              <p className="mt-1 text-[15px] font-semibold text-ink">Версия {snapshot?.dataVersion ?? '—'}</p>
+              <p className="mt-1 text-[0.9375rem] font-semibold text-ink">
+                Версия {snapshot?.dataVersion ?? '—'}
+              </p>
             </div>
             <Badge tone="success">
               <Database className="h-3.5 w-3.5" />
               {snapshot?.source === 'downloaded' ? 'скачанная' : 'встроенная'}
             </Badge>
           </div>
-          <dl className="mt-3 space-y-2 text-[14px]">
+          <dl className="mt-3 space-y-2 text-[0.875rem]">
             <div className="flex justify-between gap-3">
               <dt className="text-muted">Профилей</dt>
               <dd className="font-mono tabular-nums text-ink">{snapshot?.profiles.length ?? 0}</dd>
@@ -84,7 +86,7 @@ export function SettingsSheet({
               </dd>
             </div>
           </dl>
-          <p className="mt-3 flex items-start gap-2 text-[13px] leading-5 text-muted">
+          <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-5 text-muted">
             <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-subtle" />
             Каталог встроен в приложение и работает офлайн. Обновление скачивается с GitHub и сохраняется на
             устройстве.
@@ -113,7 +115,7 @@ export function SettingsSheet({
           {updateMessage ? (
             <p
               role={updateStatus === 'error' ? 'alert' : 'status'}
-              className={`mt-3 text-[13px] font-medium ${
+              className={`mt-3 text-[0.8125rem] font-medium ${
                 updateStatus === 'error'
                   ? 'text-danger'
                   : updateStatus === 'current' || updateStatus === 'available'
@@ -128,11 +130,11 @@ export function SettingsSheet({
 
         <Card className="p-4">
           <SectionLabel>Хранение</SectionLabel>
-          <p className="mt-1 flex items-center gap-2 text-[15px] font-semibold text-ink">
+          <p className="mt-1 flex items-center gap-2 text-[0.9375rem] font-semibold text-ink">
             <HardDrive className="h-4 w-4 text-subtle" />
             IndexedDB на устройстве
           </p>
-          <p className="mt-2 text-[13px] leading-5 text-muted">
+          <p className="mt-2 text-[0.8125rem] leading-5 text-muted">
             {native
               ? 'Сметы хранятся в памяти приложения и не очищаются браузером. Для переноса используйте HTML-бэкап.'
               : 'Смета сохраняется автоматически. Браузер может очистить данные при нехватке места — закрепите их.'}
@@ -162,7 +164,7 @@ export function SettingsSheet({
 
         <Card className="p-4">
           <SectionLabel>Резервная копия</SectionLabel>
-          <p className="mt-2 text-[13px] leading-5 text-muted">
+          <p className="mt-2 text-[0.8125rem] leading-5 text-muted">
             Автономный HTML со сметой и данными для восстановления. Откройте его в браузере или загрузите
             обратно в приложение.
           </p>
@@ -171,7 +173,7 @@ export function SettingsSheet({
               <Download className="h-4 w-4" />
               Скачать HTML
             </Button>
-            <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control border border-line-strong bg-raised px-4 text-[15px] font-semibold text-ink transition hover:bg-sunken focus-within:ring-2 focus-within:ring-accent/40">
+            <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control border border-line-strong bg-raised px-4 text-[0.9375rem] font-semibold text-ink transition hover:bg-sunken focus-within:ring-2 focus-within:ring-accent/40">
               <Upload className="h-4 w-4" />
               Загрузить бэкап
               <input
@@ -187,12 +189,12 @@ export function SettingsSheet({
             </label>
           </div>
           {backupMessage ? (
-            <p role="status" className="mt-3 text-[13px] font-medium text-success">
+            <p role="status" className="mt-3 text-[0.8125rem] font-medium text-success">
               {backupMessage}
             </p>
           ) : null}
           {backupError ? (
-            <p role="alert" className="mt-3 text-[13px] font-medium text-danger">
+            <p role="alert" className="mt-3 text-[0.8125rem] font-medium text-danger">
               {backupError}
             </p>
           ) : null}
@@ -203,7 +205,7 @@ export function SettingsSheet({
           <div className="mt-2 flex items-start gap-3">
             <Sun className="mt-0.5 h-5 w-5 text-subtle" />
             <Moon className="mt-0.5 h-5 w-5 text-subtle" />
-            <p className="text-[13px] leading-5 text-muted">
+            <p className="text-[0.8125rem] leading-5 text-muted">
               «Тихий холод» днём, «Тихая ночь» — автоматически при тёмной теме системы. Сейчас:{' '}
               <span className="font-semibold text-ink">
                 {document.documentElement.dataset.theme === 'dusk' ? 'Тихая ночь' : 'Тихий холод'}
@@ -215,7 +217,7 @@ export function SettingsSheet({
 
         <Card className="p-4">
           <SectionLabel>О приложении</SectionLabel>
-          <p className="mt-1 flex items-center gap-2 text-[13px] leading-5 text-muted">
+          <p className="mt-1 flex items-center gap-2 text-[0.8125rem] leading-5 text-muted">
             <Info className="h-4 w-4 shrink-0 text-subtle" />
             СметаПро · {APP_VERSION} · PWA, офлайн-каталог, PDF и HTML-бэкап.
           </p>

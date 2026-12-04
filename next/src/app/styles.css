@@ -158,6 +158,9 @@
 
 html {
   background: var(--c-canvas);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
 }
 
 body {
@@ -168,10 +171,52 @@ body {
   background-size: 24px 24px;
   color: var(--c-ink);
   font-family: var(--font-ui);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  filter: brightness(0.96);
+  scale: 0.98;
+}
+
+.sheet-popup,
+.drawer-popup {
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sheet-popup[data-starting-style],
+.sheet-popup[data-ending-style],
+.drawer-popup[data-starting-style],
+.drawer-popup[data-ending-style] {
+  opacity: 0;
+}
+
+input,
+textarea,
+select {
+  font-size: 1rem;
+}
+
+.overflow-y-auto,
+.overflow-y-scroll {
+  overscroll-behavior: contain;
 }
 
 #root {
