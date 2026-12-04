@@ -15,8 +15,17 @@
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <script>
-      // До первой отрисовки: системная тёмная тема включает «Тихую ночь».
-      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      // До первой отрисовки: ручной выбор темы или системная тема в режиме «Авто».
+      let preference = 'auto';
+      try {
+        const stored = localStorage.getItem('smeta.theme-preference');
+        if (stored === 'auto' || stored === 'paper' || stored === 'dusk') preference = stored;
+      } catch {
+        // localStorage может быть недоступен.
+      }
+      const dark =
+        preference === 'dusk' ||
+        (preference === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.dataset.theme = dark ? 'dusk' : 'paper';
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0a0a' : '#ffffff');
     </script>

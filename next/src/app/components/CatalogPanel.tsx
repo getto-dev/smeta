@@ -1,4 +1,13 @@
-import { ArrowRight, ChevronUp, Plus, Search, Settings2, SlidersHorizontal, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Plus,
+  Search,
+  Settings2,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Button, EmptyState, Field, IconButton, SegmentedControl, Sheet } from '../../design';
@@ -95,6 +104,7 @@ export function CatalogPanel({
   const [customName, setCustomName] = useState('');
   const [customPrice, setCustomPrice] = useState('');
   const [customUnit, setCustomUnit] = useState('шт');
+  const [customQuantity, setCustomQuantity] = useState(1);
   const [customKind, setCustomKind] = useState<'work' | 'material'>('work');
   const [customError, setCustomError] = useState<string | null>(null);
   const queryRef = useRef(query);
@@ -222,13 +232,14 @@ export function CatalogPanel({
           price: rubles(amount),
           kind: customKind,
         },
-        1,
+        customQuantity,
       );
       toast.success('Добавлено', { description: shortToastName(name) });
       setCustomOpen(false);
       setCustomName('');
       setCustomPrice('');
       setCustomUnit('шт');
+      setCustomQuantity(1);
       setCustomKind('work');
     } catch {
       setCustomError('Не удалось добавить позицию: проверьте цену.');
@@ -247,7 +258,7 @@ export function CatalogPanel({
         key={`${item.profileName ?? 'current'}:${item.id}`}
         type="button"
         onClick={() => openItem(item, item.profileName)}
-        className="relative flex min-h-14 w-full items-center gap-3 px-3 py-1.5 text-left transition active:bg-sunken"
+        className="group relative flex min-h-14 w-full items-center gap-3 px-3 py-1.5 text-left transition hover:bg-sunken/50 active:bg-sunken"
       >
         <span
           aria-hidden="true"
@@ -255,7 +266,7 @@ export function CatalogPanel({
         />
         <span className="sr-only">Добавить в смету: </span>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-[0.9375rem] font-medium leading-[1.1875rem] text-ink">
+          <p className="line-clamp-2 text-[0.9375rem] font-semibold leading-[1.25rem] text-ink">
             <HighlightedName name={item.name} query={query} />
           </p>
           <p className="truncate text-[0.75rem] leading-4 text-subtle">
@@ -271,7 +282,7 @@ export function CatalogPanel({
             {current}
           </span>
         ) : null}
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-control border border-line bg-raised text-ink">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-line bg-raised text-ink transition group-hover:border-line-strong">
           <Plus className="h-4 w-4" />
         </span>
       </button>
@@ -279,7 +290,7 @@ export function CatalogPanel({
   };
 
   const list = (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
       {visibleItems.length === 0 ? (
         <div className="p-4">
           <EmptyState
@@ -352,11 +363,11 @@ export function CatalogPanel({
   );
 
   return (
-    <div className="relative flex h-full min-h-0 flex-col bg-canvas">
+    <div className="relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-canvas">
       <h1 className="sr-only">СметаПро — каталог работ и материалов</h1>
       {/* Мобильный поиск-first */}
-      <div className="safe-top flex min-h-0 flex-1 flex-col lg:hidden">
-        <div className="shrink-0 border-b border-line px-3 pb-1 pt-2">
+      <div className="safe-top flex min-h-0 min-w-0 flex-1 flex-col lg:hidden">
+        <div className="min-w-0 shrink-0 border-b border-line px-3 pb-1 pt-2">
           <div className="flex items-center gap-2">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
@@ -398,8 +409,24 @@ export function CatalogPanel({
               <SlidersHorizontal className="h-5 w-5" />
             </IconButton>
           </div>
-          <div className="relative -mx-1">
-            <div className="flex gap-1.5 overflow-x-auto px-1 py-1.5">{categories}</div>
+          <div className="flex items-center justify-between gap-2 pb-1 pt-1">
+            <button
+              type="button"
+              onClick={() => setFilterOpen(true)}
+              className="flex min-w-0 items-center gap-1.5 text-left"
+            >
+              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.08em] text-subtle">
+                Каталог
+              </span>
+              <span className="truncate text-[0.8125rem] font-semibold text-ink">{catalog.name}</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-subtle" />
+            </button>
+            <span className="shrink-0 text-[0.6875rem] text-subtle">{visibleItems.length} поз.</span>
+          </div>
+          <div className="relative -mx-1 min-w-0">
+            <div className="flex gap-1.5 overflow-x-auto px-1 pb-1 pr-8 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {categories}
+            </div>
             <div className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-canvas to-transparent" />
           </div>
           {!query.trim() && recentQueries.length ? (
@@ -421,7 +448,6 @@ export function CatalogPanel({
             <span>
               {isSuggesting ? `Подсказки · ${visibleItems.length}` : `Найдено ${visibleItems.length}`}
             </span>
-            <span className="ml-auto">{catalog.name}</span>
           </div>
         </div>
         {list}
@@ -536,7 +562,7 @@ export function CatalogPanel({
             <button
               type="button"
               onClick={onOpenEstimate}
-              className="w-full rounded-card border border-line bg-surface p-3 text-left shadow-card transition hover:border-line-strong"
+              className="w-full rounded-card border border-line bg-surface p-3 text-left shadow-card transition hover:border-line-strong xl:hidden"
             >
               <p className="text-[0.6875rem] text-subtle">Смета № {estimateNumber}</p>
               <p className="mt-0.5 font-mono text-[1.25rem] font-semibold tabular-nums text-ink">
@@ -571,6 +597,14 @@ export function CatalogPanel({
           pending ? [pending.profileName, pending.item.category].filter(Boolean).join(' · ') : undefined
         }
         onClose={() => setPending(null)}
+        footer={
+          pending ? (
+            <Button size="lg" className="w-full" onClick={confirmAdd}>
+              <Plus className="h-5 w-5" />
+              Добавить в смету
+            </Button>
+          ) : undefined
+        }
       >
         {pending ? (
           <div className="space-y-5">
@@ -592,10 +626,6 @@ export function CatalogPanel({
                 {formatMoney(multiplyMoney(pending.item.price, quantity))}
               </span>
             </div>
-            <Button size="lg" className="w-full" onClick={confirmAdd}>
-              <Plus className="h-5 w-5" />
-              Добавить в смету
-            </Button>
           </div>
         ) : null}
       </Sheet>
@@ -689,6 +719,12 @@ export function CatalogPanel({
         title="Своя позиция"
         description="Работа или материал, которых нет в каталоге."
         onClose={() => setCustomOpen(false)}
+        footer={
+          <Button size="lg" className="w-full" onClick={addCustom}>
+            <Plus className="h-5 w-5" />
+            Добавить в смету
+          </Button>
+        }
       >
         <div className="space-y-4">
           <Field
@@ -716,6 +752,10 @@ export function CatalogPanel({
             />
           </div>
           <div>
+            <p className="mb-1.5 text-[0.8125rem] font-semibold text-ink">Количество</p>
+            <QuantityStepper value={customQuantity} onChange={setCustomQuantity} />
+          </div>
+          <div>
             <p className="mb-1.5 text-[0.8125rem] font-semibold text-ink">Тип</p>
             <SegmentedControl
               label="Тип позиции"
@@ -732,10 +772,6 @@ export function CatalogPanel({
               {customError}
             </p>
           ) : null}
-          <Button size="lg" className="w-full" onClick={addCustom}>
-            <Plus className="h-5 w-5" />
-            Добавить в смету
-          </Button>
         </div>
       </Sheet>
     </div>

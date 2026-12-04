@@ -1,6 +1,7 @@
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 
 export type ThemeId = 'paper' | 'dusk' | 'graphite' | 'blueprint';
+export type ThemePreference = 'auto' | 'paper' | 'dusk';
 
 export const THEME_COLORS: Record<ThemeId, string> = {
   paper: '#ffffff',
@@ -10,9 +11,33 @@ export const THEME_COLORS: Record<ThemeId, string> = {
 };
 
 export const SYSTEM_THEME_QUERY = '(prefers-color-scheme: dark)';
+export const THEME_PREFERENCE_KEY = 'smeta.theme-preference';
 
 export function systemTheme(): 'paper' | 'dusk' {
   return typeof window !== 'undefined' && window.matchMedia(SYSTEM_THEME_QUERY).matches ? 'dusk' : 'paper';
+}
+
+export function themePreference(): ThemePreference {
+  if (typeof window === 'undefined') return 'auto';
+  try {
+    const stored = window.localStorage.getItem(THEME_PREFERENCE_KEY);
+    return stored === 'paper' || stored === 'dusk' ? stored : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+export function resolvedTheme(preference: ThemePreference = themePreference()): 'paper' | 'dusk' {
+  return preference === 'auto' ? systemTheme() : preference;
+}
+
+export function setThemePreference(preference: ThemePreference): void {
+  try {
+    window.localStorage.setItem(THEME_PREFERENCE_KEY, preference);
+  } catch {
+    // Приватный режим может запрещать localStorage; тема всё равно применится на сессию.
+  }
+  applyTheme(resolvedTheme(preference));
 }
 
 export function applyTheme(theme: ThemeId): void {
@@ -37,12 +62,14 @@ export function applyTheme(theme: ThemeId): void {
 
 let stopWatching: (() => void) | null = null;
 
-/** Следит за системной темой: светлая — «Светлая тема», тёмная — «Тёмная тема». */
+/** В режиме «Авто» следует за системой; ручной выбор не перебивает. */
 export function watchSystemTheme(): () => void {
   if (stopWatching) return stopWatching;
 
   const media = window.matchMedia(SYSTEM_THEME_QUERY);
-  const onChange = () => applyTheme(systemTheme());
+  const onChange = () => {
+    if (themePreference() === 'auto') applyTheme(systemTheme());
+  };
   media.addEventListener('change', onChange);
   stopWatching = () => {
     media.removeEventListener('change', onChange);

@@ -1,6 +1,13 @@
 import { cn } from 'cn';
 import { Minus, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
-import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, useId } from 'react';
+import {
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useState,
+} from 'react';
 import { Badge as ShadcnBadge } from '@/components/ui/badge';
 import { Button as ShadcnButton } from '@/components/ui/button';
 import { Card as ShadcnCard } from '@/components/ui/card';
@@ -234,9 +241,29 @@ export function QuantityStepper({
   min?: number;
   step?: number;
 }) {
-  const next = (delta: number) => onChange(Math.max(min, Math.round((value + delta) * 100) / 100));
+  const next = (delta: number) => {
+    const valueNext = Math.max(min, Math.round((value + delta) * 100) / 100);
+    onChange(valueNext);
+    setDraft(String(valueNext).replace('.', ','));
+  };
+  const [draft, setDraft] = useState(() => String(value).replace('.', ','));
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    if (!editing) setDraft(String(value).replace('.', ','));
+  }, [editing, value]);
+
+  const commit = () => {
+    const parsed = Number(draft.replace(',', '.'));
+    const valueNext =
+      Number.isFinite(parsed) && parsed > 0 ? Math.max(min, Math.round(parsed * 100) / 100) : value;
+    setDraft(String(valueNext).replace('.', ','));
+    setEditing(false);
+    if (valueNext !== value) onChange(valueNext);
+  };
+
   return (
-    <div className="inline-flex items-center rounded-control border border-line bg-raised">
+    <div className="inline-flex items-center rounded-control border border-line bg-raised focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
       <ShadcnButton
         type="button"
         variant="ghost"
@@ -248,9 +275,45 @@ export function QuantityStepper({
       >
         <Minus className="h-5 w-5" />
       </ShadcnButton>
-      <span className="min-w-12 whitespace-nowrap px-2 text-center font-mono text-[0.9375rem] font-semibold tabular-nums text-ink">
-        {String(value).replace('.', ',')}
-      </span>
+      <input
+        type="text"
+        inputMode="decimal"
+        enterKeyHint="done"
+        pattern="[0-9.,]*"
+        autoComplete="off"
+        spellCheck={false}
+        maxLength={12}
+        aria-label="Количество"
+        value={draft}
+        onFocus={(event) => {
+          setEditing(true);
+          event.currentTarget.select();
+        }}
+        onChange={(event) => {
+          const nextDraft = event.target.value.replace(/[^\d.,]/g, '');
+          setDraft(nextDraft);
+          setEditing(true);
+          const parsed = Number(nextDraft.replace(',', '.'));
+          if (Number.isFinite(parsed) && parsed > 0) {
+            const valueNext = Math.max(min, Math.round(parsed * 100) / 100);
+            if (valueNext !== value) onChange(valueNext);
+          }
+        }}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            commit();
+            event.currentTarget.blur();
+          } else if (event.key === 'Escape') {
+            setDraft(String(value).replace('.', ','));
+            setEditing(false);
+            event.currentTarget.blur();
+          }
+        }}
+        style={{ width: `${Math.max(2, draft.length)}ch` }}
+        className="min-w-12 border-0 bg-transparent px-1 py-2 text-center font-mono text-base font-semibold tabular-nums text-ink outline-none focus:outline-none"
+      />
       <ShadcnButton
         type="button"
         variant="ghost"

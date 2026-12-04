@@ -4,10 +4,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import { registerServiceWorker } from './app/pwaUpdate';
-import { applyTheme, systemTheme, watchSystemTheme } from './app/theme';
+import { applyTheme, resolvedTheme, themePreference, watchSystemTheme } from './app/theme';
 import './app/styles.css';
 
-applyTheme(systemTheme());
+applyTheme(resolvedTheme(themePreference()));
 watchSystemTheme();
 void registerServiceWorker().catch((error: unknown) => {
   console.warn('Service worker registration failed', error);

@@ -2,7 +2,7 @@
 
 ## Текущее состояние
 
-- Задеплоено **3.6.0**: shadcn preset Nova/Indigo, Inter, shadcn Sheet/Drawer/Button/Field, PDF с центрированными колонками.
+- Задеплоено **4.0.0**: редизайн Field ledger, мобильный каталог, sticky PDF, постоянная панель сметы на десктопе.
 - Pages → Source: **GitHub Actions**.
 - Workflows: `Deploy to GitHub Pages`, `Next app CI`, `Release APK`.
 - Legacy-CI корневого приложения 2.0.1/2.3.1 удалён: production — `next/`.
@@ -30,7 +30,7 @@
 
 ## APK
 
-Pages публикует только PWA. Локальный APK 3.6.0 лежит в `next/artifacts/smetapro-3.6.0-release.apk`; APK по тегу собирает workflow `Release APK` (нужны secrets с ключом подписи).
+Pages публикует только PWA. Локальный APK 4.0.0 лежит в `next/artifacts/smetapro-4.0.0-release.apk`; APK по тегу собирает workflow `Release APK` (нужны secrets с ключом подписи).
 
 ## Если workflow упал
 

@@ -1,7 +1,8 @@
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button, Logo } from '../design';
 import type { CatalogSnapshot } from '../domain/catalog';
 import { calculateTotals } from '../domain/estimate';
@@ -21,8 +22,22 @@ const PROFILE_KEY = 'smeta-next-profile';
 
 type UpdateStatus = 'idle' | 'checking' | 'current' | 'available' | 'applying' | 'error';
 
+function useDesktopLayout(): boolean {
+  const [desktop, setDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1280px)').matches,
+  );
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1280px)');
+    const onChange = () => setDesktop(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+  return desktop;
+}
+
 export function App() {
   const { snapshot, loading, error, reload } = useCatalog();
+  const desktopLayout = useDesktopLayout();
   const [profileId, setProfileId] = useState(() => localStorage.getItem(PROFILE_KEY) ?? 'plumbing');
   const [estimateOpen, setEstimateOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -153,7 +168,18 @@ export function App() {
     setPdfError(null);
     try {
       const { downloadEstimatePdf } = await import('../infrastructure/export/pdfService');
-      await downloadEstimatePdf(estimate);
+      const saved = await downloadEstimatePdf(estimate);
+      if (saved.location === 'documents') {
+        toast.success('PDF сохранён', {
+          description: `Документы/SmetaPro/${saved.fileName}`,
+        });
+      } else if (saved.location === 'download') {
+        toast.success('PDF скачан', { description: saved.fileName });
+      } else {
+        toast.error('PDF не сохранён', {
+          description: 'Не удалось записать файл в память устройства.',
+        });
+      }
     } catch (cause) {
       setPdfError(cause instanceof Error ? cause.message : 'Не удалось сформировать PDF');
     } finally {
@@ -244,9 +270,29 @@ export function App() {
 
   if (loading || status === 'loading') {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-canvas text-ink">
-        <Logo className="h-16 w-16" />
-        <p className="text-[0.9375rem] text-muted">Загружаем каталог…</p>
+      <div className="min-h-dvh bg-canvas p-3 text-ink">
+        <div className="mx-auto flex max-w-lg flex-col gap-3">
+          <div className="flex gap-2">
+            <Skeleton className="h-12 flex-1" />
+            <Skeleton className="size-12 shrink-0" />
+          </div>
+          <div className="flex gap-2">
+            <Skeleton className="h-10 w-24 rounded-full" />
+            <Skeleton className="h-10 w-28 rounded-full" />
+            <Skeleton className="h-10 w-24 rounded-full" />
+          </div>
+          <Skeleton className="h-4 w-32" />
+          {['one', 'two', 'three', 'four', 'five', 'six'].map((key) => (
+            <div key={key} className="flex items-center gap-3 border-b border-line py-3">
+              <div className="flex-1 space-y-1.5">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-3 w-1/3" />
+              </div>
+              <Skeleton className="h-5 w-16" />
+              <Skeleton className="size-10 rounded-control" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -267,9 +313,31 @@ export function App() {
     );
   }
 
+  const estimatePanel = (
+    <EstimatePanel
+      estimate={estimate}
+      totals={totals}
+      saveStatus={saveStatus}
+      lastRemoved={Boolean(lastRemoved)}
+      onQuantity={updateQuantity}
+      onPrice={updatePrice}
+      onRemove={removeLine}
+      onUndo={undoRemove}
+      onDiscount={setDiscount}
+      onDetails={updateDetails}
+      onClear={clearLines}
+      onGoCatalog={() => setEstimateOpen(false)}
+      onPdf={() => {
+        void handlePdf();
+      }}
+      pdfBusy={pdfBusy}
+      pdfError={pdfError}
+    />
+  );
+
   return (
-    <div className="h-dvh overflow-hidden bg-canvas text-ink">
-      <div className="h-full min-h-0">
+    <div className="flex h-dvh overflow-hidden bg-canvas text-ink xl:flex-row">
+      <div className="min-h-0 min-w-0 flex-1">
         <CatalogPanel
           profiles={snapshot.profiles}
           profileId={profile.id}
@@ -286,27 +354,15 @@ export function App() {
         />
       </div>
 
-      <EstimateDrawer open={estimateOpen} onClose={() => setEstimateOpen(false)}>
-        <EstimatePanel
-          estimate={estimate}
-          totals={totals}
-          saveStatus={saveStatus}
-          lastRemoved={Boolean(lastRemoved)}
-          onQuantity={updateQuantity}
-          onPrice={updatePrice}
-          onRemove={removeLine}
-          onUndo={undoRemove}
-          onDiscount={setDiscount}
-          onDetails={updateDetails}
-          onClear={clearLines}
-          onGoCatalog={() => setEstimateOpen(false)}
-          onPdf={() => {
-            void handlePdf();
-          }}
-          pdfBusy={pdfBusy}
-          pdfError={pdfError}
-        />
-      </EstimateDrawer>
+      {desktopLayout ? (
+        <aside className="hidden h-full w-[390px] shrink-0 flex-col border-l border-line bg-canvas xl:flex">
+          {estimatePanel}
+        </aside>
+      ) : (
+        <EstimateDrawer open={estimateOpen} onClose={() => setEstimateOpen(false)}>
+          {estimatePanel}
+        </EstimateDrawer>
+      )}
 
       <SettingsSheet
         open={settingsOpen}

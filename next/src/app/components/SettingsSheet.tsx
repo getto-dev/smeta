@@ -1,8 +1,10 @@
 import { Capacitor } from '@capacitor/core';
-import { Database, Download, HardDrive, Info, Moon, RefreshCw, Sun, Upload } from 'lucide-react';
+import { Database, Download, HardDrive, Info, RefreshCw, Upload } from 'lucide-react';
+import { useState } from 'react';
 import { APP_VERSION } from '../../config';
-import { Badge, Button, Card, SectionLabel, Sheet } from '../../design';
+import { Badge, Button, Card, SectionLabel, SegmentedControl, Sheet } from '../../design';
 import type { CatalogSnapshot } from '../../domain/catalog';
+import { resolvedTheme, setThemePreference, type ThemePreference, themePreference } from '../theme';
 
 interface SettingsSheetProps {
   open: boolean;
@@ -40,6 +42,8 @@ export function SettingsSheet({
   onResetCatalog,
 }: SettingsSheetProps) {
   const native = Capacitor.isNativePlatform();
+  const [theme, setTheme] = useState<ThemePreference>(() => themePreference());
+  const currentTheme = resolvedTheme(theme);
   const itemCount = snapshot
     ? Object.values(snapshot.catalogs).reduce((total, catalog) => total + catalog.items.length, 0)
     : 0;
@@ -57,6 +61,32 @@ export function SettingsSheet({
       }
     >
       <div className="space-y-4">
+        <Card className="p-4">
+          <SectionLabel>Тема</SectionLabel>
+          <div className="mt-2">
+            <SegmentedControl
+              label="Тема оформления"
+              options={[
+                { value: 'auto', label: 'Авто' },
+                { value: 'dusk', label: 'Тёмная' },
+                { value: 'paper', label: 'Светлая' },
+              ]}
+              value={theme}
+              onChange={(value) => {
+                setTheme(value);
+                setThemePreference(value);
+              }}
+            />
+            <p className="mt-2 text-[0.8125rem] leading-5 text-muted">
+              Авто следует системной теме. Сейчас:{' '}
+              <span className="font-semibold text-ink">
+                {currentTheme === 'dusk' ? 'Тёмная тема' : 'Светлая тема'}
+              </span>
+              .
+            </p>
+          </div>
+        </Card>
+
         <Card className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -198,21 +228,6 @@ export function SettingsSheet({
               {backupError}
             </p>
           ) : null}
-        </Card>
-
-        <Card className="p-4">
-          <SectionLabel>Тема</SectionLabel>
-          <div className="mt-2 flex items-start gap-3">
-            <Sun className="mt-0.5 h-5 w-5 text-subtle" />
-            <Moon className="mt-0.5 h-5 w-5 text-subtle" />
-            <p className="text-[0.8125rem] leading-5 text-muted">
-              «Светлая тема» днём, «Тёмная тема» — автоматически при тёмной теме системы. Сейчас:{' '}
-              <span className="font-semibold text-ink">
-                {document.documentElement.dataset.theme === 'dusk' ? 'Тёмная тема' : 'Светлая тема'}
-              </span>
-              .
-            </p>
-          </div>
         </Card>
 
         <Card className="p-4">

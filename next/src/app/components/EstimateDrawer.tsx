@@ -37,7 +37,7 @@ export function EstimateDrawer({
             </IconButton>
           </div>
         </DrawerHeader>
-        <div className="safe-bottom min-h-0 flex-1 overflow-hidden p-3">
+        <div className="safe-bottom min-h-0 flex-1 overflow-hidden">
           <div className="h-full">{children}</div>
         </div>
       </DrawerContent>

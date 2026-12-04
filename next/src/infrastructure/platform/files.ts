@@ -76,7 +76,9 @@ export async function saveBinaryFile(
     return downloadInBrowser(bytes as unknown as BlobPart, fileName, mimeType);
   }
   const saved = await writeNative(fileName, base64FromBytes(bytes));
-  await shareNative(saved);
+  if (Capacitor.getPlatform() !== 'android' || saved.location !== 'documents') {
+    await shareNative(saved);
+  }
   return saved;
 }
 
@@ -85,6 +87,8 @@ export async function saveTextFile(text: string, fileName: string, mimeType: str
     return downloadInBrowser(text, fileName, mimeType);
   }
   const saved = await writeNative(fileName, base64FromText(text));
-  await shareNative(saved);
+  if (Capacitor.getPlatform() !== 'android' || saved.location !== 'documents') {
+    await shareNative(saved);
+  }
   return saved;
 }
