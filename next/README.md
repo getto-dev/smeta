@@ -1,4 +1,4 @@
-# СметаПро 3.5.1
+# СметаПро 3.6.0
 Новая версия приложения для строительных смет: офлайн-каталог, быстрый поиск, смета со скидкой, PDF и HTML-бэкап. Работает как **PWA** на GitHub Pages и как **Android-приложение** (Capacitor). Старая версия 2.3.1 осталась в корне репозитория как запасной вариант.
 
 ![Светлая тема](docs/preset-b-light.png)
@@ -16,7 +16,7 @@
 - обновление каталога с GitHub с версией, проверкой и откатом на встроенную базу;
 - «Светлая тема» днём и «Тёмная тема» автоматически по системной теме;
 - PWA с явной плашкой обновления;
-- подписанный APK 3.5.1, старая синяя иконка и splash.
+- подписанный APK 3.6.0, старая синяя иконка и splash.
 
 ## Стек
 
@@ -72,9 +72,9 @@ cd android
 ./gradlew assembleRelease   # Windows: gradlew.bat
 ```
 
-Готовые файлы: [`artifacts/smetapro-3.5.1-release.apk`](artifacts/smetapro-3.5.1-release.apk) и [`artifacts/smetapro-3.5.1-debug.apk`](artifacts/smetapro-3.5.1-debug.apk).
+Готовые файлы: [`artifacts/smetapro-3.6.0-release.apk`](artifacts/smetapro-3.6.0-release.apk) и [`artifacts/smetapro-3.6.0-debug.apk`](artifacts/smetapro-3.6.0-debug.apk).
 
-- `appId`: `ru.smetapro.app`, `versionCode 30501`, `versionName 3.5.1`;
+- `appId`: `ru.smetapro.app`, `versionCode 30600`, `versionName 3.6.0`;
 - подпись — тем же ключом, что и 2.x, поэтому APK ставится поверх;
 - `android/keystore.properties`, `*.jks` и `local.properties` не коммитятся;
 - иконки и splash генерируются из `public/icon.svg` и `public/icon-foreground.svg`;

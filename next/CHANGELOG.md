@@ -1,5 +1,13 @@
 # Изменения
 
+## 3.6.0 — 2026-12-04
+
+- Старые примитивы переведены на shadcn: Button/IconButton, Card, Field/Input, Badge, QuantityStepper, Sheet, Drawer.
+- Sheet и Drawer работают на shadcn/Base UI, сохраняя Android Back, safe-area и закрытие по Escape.
+- Шиты снова центрируются на десктопе; drawer остаётся правой панелью.
+- Добавлены shadcn ToggleGroup, Label, Separator и Field-композиция.
+- Локальная сборка, без деплоя.
+
 ## 3.5.1 — 2026-12-04
 
 - В PDF колонки «Кол.», «Цена» и «Всего» выровнены по центру своих столбцов.

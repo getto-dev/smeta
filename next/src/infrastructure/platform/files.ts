@@ -36,7 +36,7 @@ function downloadInBrowser(textOrBytes: BlobPart, fileName: string, mimeType: st
 async function writeNative(fileName: string, base64: string): Promise<SavedFile> {
   try {
     const result = await Filesystem.writeFile({
-      path: 'SmetaPro/' + fileName,
+      path: `SmetaPro/${fileName}`,
       data: base64,
       directory: Directory.Documents,
       recursive: true,

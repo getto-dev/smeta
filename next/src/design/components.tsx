@@ -1,23 +1,35 @@
+import { cn } from 'cn';
 import { Minus, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, useId } from 'react';
+import { Badge as ShadcnBadge } from '@/components/ui/badge';
+import { Button as ShadcnButton } from '@/components/ui/button';
+import { Card as ShadcnCard } from '@/components/ui/card';
+import { FieldDescription, FieldLabel, Field as ShadcnField } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import type { EstimateTotals } from '../domain/estimate';
 import { formatMoney, type Kopecks, multiplyMoney } from '../domain/money';
-
-const cx = (...values: Array<string | false | null | undefined>): string => values.filter(Boolean).join(' ');
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type ButtonSize = 'md' | 'lg';
 
-const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-ink hover:brightness-105 active:brightness-95',
-  secondary: 'border border-line-strong bg-raised text-ink hover:bg-sunken',
-  ghost: 'text-muted hover:bg-sunken hover:text-ink',
-  danger: 'border border-line-strong bg-danger-soft text-danger hover:brightness-105',
+const BUTTON_VARIANT: Record<ButtonVariant, 'default' | 'outline' | 'ghost' | 'destructive'> = {
+  primary: 'default',
+  secondary: 'outline',
+  ghost: 'ghost',
+  danger: 'destructive',
 };
 
-const BUTTON_SIZES: Record<ButtonSize, string> = {
-  md: 'min-h-12 px-4 text-[0.9375rem]',
-  lg: 'min-h-[52px] px-5 text-base',
+const BUTTON_SIZE: Record<ButtonSize, string> = {
+  md: 'h-12 min-h-12 px-4 text-[0.9375rem]',
+  lg: 'h-[52px] min-h-[52px] px-5 text-base',
+};
+
+const BUTTON_LOOK: Record<ButtonVariant, string> = {
+  primary: 'bg-accent text-accent-ink hover:bg-accent/90',
+  secondary: 'border-line-strong bg-raised text-ink hover:bg-sunken',
+  ghost: 'text-muted hover:bg-sunken hover:text-ink',
+  danger: 'border-line-strong bg-danger-soft text-danger hover:bg-danger-soft/80',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,12 +45,14 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
+    <ShadcnButton
       type={type}
-      className={cx(
-        'inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-50',
-        BUTTON_SIZES[size],
-        BUTTON_VARIANTS[variant],
+      variant={BUTTON_VARIANT[variant]}
+      size="lg"
+      className={cn(
+        'rounded-control font-semibold shadow-none',
+        BUTTON_SIZE[size],
+        BUTTON_LOOK[variant],
         className,
       )}
       {...props}
@@ -52,23 +66,25 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 
 export function IconButton({ label, className, type = 'button', children, ...props }: IconButtonProps) {
   return (
-    <button
+    <ShadcnButton
       type={type}
       aria-label={label}
-      className={cx(
-        'inline-grid h-12 w-12 shrink-0 place-items-center rounded-control border border-line bg-raised text-muted transition hover:bg-sunken hover:text-ink disabled:opacity-50',
+      variant="outline"
+      size="icon"
+      className={cn(
+        'size-12 rounded-control border-line bg-raised text-muted shadow-none hover:bg-sunken hover:text-ink',
         className,
       )}
       {...props}
     >
       {children}
-    </button>
+    </ShadcnButton>
   );
 }
 
 type BadgeTone = 'neutral' | 'accent' | 'success' | 'danger';
 
-const BADGE_TONES: Record<BadgeTone, string> = {
+const BADGE_LOOK: Record<BadgeTone, string> = {
   neutral: 'border-line bg-sunken text-muted',
   accent: 'border-accent/30 bg-accent-soft text-accent-strong',
   success: 'border-success/30 bg-success-soft text-success',
@@ -85,28 +101,31 @@ export function Badge({
   children: ReactNode;
 }) {
   return (
-    <span
-      className={cx(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.75rem] font-semibold',
-        BADGE_TONES[tone],
+    <ShadcnBadge
+      variant={tone === 'danger' ? 'destructive' : tone === 'neutral' ? 'secondary' : 'outline'}
+      className={cn(
+        'h-auto rounded-full px-2.5 py-1 text-[0.75rem] font-semibold',
+        BADGE_LOOK[tone],
         className,
       )}
     >
       {children}
-    </span>
+    </ShadcnBadge>
   );
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <section className={cx('rounded-card border border-line bg-surface shadow-card', className)}>
+    <ShadcnCard
+      className={cn('gap-0 rounded-card border border-line bg-surface py-0 shadow-card ring-0', className)}
+    >
       {children}
-    </section>
+    </ShadcnCard>
   );
 }
 
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx('text-[0.8125rem] font-semibold text-muted', className)}>{children}</p>;
+  return <p className={cn('text-[0.8125rem] font-semibold text-muted', className)}>{children}</p>;
 }
 
 export function Field({
@@ -117,15 +136,19 @@ export function Field({
 }: InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string }) {
   const id = useId();
   return (
-    <label htmlFor={id} className={cx('block', className)}>
-      <span className="mb-1.5 block text-[0.8125rem] font-semibold text-ink">{label}</span>
-      <input
+    <ShadcnField className={cn('gap-1.5', className)}>
+      <FieldLabel htmlFor={id} className="text-[0.8125rem] font-semibold text-ink">
+        {label}
+      </FieldLabel>
+      <Input
         id={id}
-        className="h-14 w-full rounded-control border border-line bg-raised px-3.5 text-base text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+        className="h-14 rounded-control border-line bg-raised px-3.5 text-base text-ink placeholder:text-subtle focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/25"
         {...props}
       />
-      {hint ? <span className="mt-1.5 block text-[0.8125rem] leading-5 text-muted">{hint}</span> : null}
-    </label>
+      {hint ? (
+        <FieldDescription className="text-[0.8125rem] leading-5 text-muted">{hint}</FieldDescription>
+      ) : null}
+    </ShadcnField>
   );
 }
 
@@ -141,7 +164,7 @@ export function SearchField({
   return (
     <div className="relative">
       <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-subtle" />
-      <input
+      <Input
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -150,17 +173,16 @@ export function SearchField({
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        className="h-14 w-full rounded-control border border-line bg-raised pl-12 pr-12 text-base text-ink placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
+        className="h-14 rounded-control border-line bg-raised pl-12 pr-12 text-base text-ink placeholder:text-subtle focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/25 [&::-webkit-search-cancel-button]:hidden"
       />
       {value ? (
-        <button
-          type="button"
-          aria-label="Очистить поиск"
+        <IconButton
+          label="Очистить поиск"
           onClick={() => onChange('')}
-          className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-subtle transition hover:bg-sunken hover:text-ink"
+          className="absolute right-1.5 top-1/2 size-11 -translate-y-1/2 border-0 bg-transparent text-subtle"
         >
           <X className="h-5 w-5" />
-        </button>
+        </IconButton>
       ) : null}
     </div>
   );
@@ -178,31 +200,26 @@ export function SegmentedControl<T extends string>({
   label: string;
 }) {
   return (
-    <div
-      role="tablist"
+    <ToggleGroup
       aria-label={label}
-      className="grid gap-1 rounded-control border border-line bg-sunken p-1"
-      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+      value={[value]}
+      onValueChange={(next) => {
+        const selected = next[0];
+        if (selected) onChange(selected as T);
+      }}
+      className="flex w-full gap-1 rounded-control border border-line bg-sunken p-1"
     >
-      {options.map((option) => {
-        const active = option.value === value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onChange(option.value)}
-            className={cx(
-              'min-h-12 rounded-[calc(var(--r-control)-4px)] px-3 text-[0.875rem] font-semibold transition',
-              active ? 'bg-raised text-ink shadow-card' : 'text-muted hover:text-ink',
-            )}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
+      {options.map((option) => (
+        <ToggleGroupItem
+          key={option.value}
+          value={option.value}
+          aria-label={option.label}
+          className="min-h-12 flex-1 rounded-[calc(var(--r-control)-4px)] px-3 text-[0.875rem] font-semibold text-muted aria-pressed:bg-raised aria-pressed:text-ink aria-pressed:shadow-card"
+        >
+          {option.label}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   );
 }
 
@@ -220,26 +237,30 @@ export function QuantityStepper({
   const next = (delta: number) => onChange(Math.max(min, Math.round((value + delta) * 100) / 100));
   return (
     <div className="inline-flex items-center rounded-control border border-line bg-raised">
-      <button
+      <ShadcnButton
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label="Уменьшить количество"
         onClick={() => next(-step)}
         disabled={value <= min}
-        className="grid h-12 w-12 place-items-center rounded-l-control text-muted transition hover:bg-sunken hover:text-ink disabled:opacity-40"
+        className="h-12 w-12 rounded-l-control rounded-r-none text-muted hover:bg-sunken hover:text-ink"
       >
         <Minus className="h-5 w-5" />
-      </button>
+      </ShadcnButton>
       <span className="min-w-12 whitespace-nowrap px-2 text-center font-mono text-[0.9375rem] font-semibold tabular-nums text-ink">
         {String(value).replace('.', ',')}
       </span>
-      <button
+      <ShadcnButton
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label="Увеличить количество"
         onClick={() => next(step)}
-        className="grid h-12 w-12 place-items-center rounded-r-control text-muted transition hover:bg-sunken hover:text-ink"
+        className="h-12 w-12 rounded-l-none rounded-r-control text-muted hover:bg-sunken hover:text-ink"
       >
         <Plus className="h-5 w-5" />
-      </button>
+      </ShadcnButton>
     </div>
   );
 }
@@ -260,7 +281,7 @@ export function CatalogRow({
   onAdd?: () => void;
 }) {
   return (
-    <article className="rounded-card border border-line bg-surface p-4 shadow-card">
+    <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {tag ? <Badge tone="accent">{tag}</Badge> : null}
@@ -281,7 +302,7 @@ export function CatalogRow({
           <Plus className="h-5 w-5" />В смету
         </Button>
       </div>
-    </article>
+    </Card>
   );
 }
 

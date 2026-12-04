@@ -1,6 +1,6 @@
 {
   "name": "smeta-next",
-  "version": "3.5.1",
+  "version": "3.6.0",
   "private": true,
   "type": "module",
   "description": "СметаПро 2 — новый каркас на современном стеке (Phase 0)",
