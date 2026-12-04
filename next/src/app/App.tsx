@@ -74,7 +74,6 @@ export function App() {
   const estimate = useEstimateStore((state) => state.estimate);
   const status = useEstimateStore((state) => state.status);
   const storeError = useEstimateStore((state) => state.error);
-  const saveStatus = useEstimateStore((state) => state.saveStatus);
   const lastRemoved = useEstimateStore((state) => state.lastRemoved);
   const initialize = useEstimateStore((state) => state.initialize);
   const addItem = useEstimateStore((state) => state.addItem);
@@ -317,7 +316,6 @@ export function App() {
     <EstimatePanel
       estimate={estimate}
       totals={totals}
-      saveStatus={saveStatus}
       lastRemoved={Boolean(lastRemoved)}
       onQuantity={updateQuantity}
       onPrice={updatePrice}

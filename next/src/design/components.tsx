@@ -234,7 +234,7 @@ export function QuantityStepper({
   value,
   onChange,
   min = 0.5,
-  step = 0.5,
+  step = 1,
 }: {
   value: number;
   onChange: (value: number) => void;
@@ -269,6 +269,7 @@ export function QuantityStepper({
         variant="ghost"
         size="icon"
         aria-label="Уменьшить количество"
+        title="Шаг 1"
         onClick={() => next(-step)}
         disabled={value <= min}
         className="h-12 w-12 rounded-l-control rounded-r-none text-muted hover:bg-sunken hover:text-ink"
@@ -319,6 +320,7 @@ export function QuantityStepper({
         variant="ghost"
         size="icon"
         aria-label="Увеличить количество"
+        title="Шаг 1"
         onClick={() => next(step)}
         className="h-12 w-12 rounded-l-none rounded-r-control text-muted hover:bg-sunken hover:text-ink"
       >

@@ -1,4 +1,4 @@
-import { FileText, MoreHorizontal, Pencil, RotateCcw, Trash2 } from 'lucide-react';
+import { FileText, Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import {
   AlertDialog,
@@ -11,42 +11,23 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import {
-  Badge,
   Button,
   Card,
   EmptyState,
   EstimateRow,
   Field,
+  IconButton,
   QuantityStepper,
   SectionLabel,
   Sheet,
 } from '../../design';
 import type { Estimate, EstimateLine, EstimateTotals } from '../../domain/estimate';
 import { formatMoney, rubles } from '../../domain/money';
-import { getEstimateNumber } from '../../domain/number';
-import type { EstimateDetails, SaveStatus } from '../estimateStore';
-
-const SAVE_LABEL: Record<SaveStatus, string> = {
-  idle: 'черновик',
-  saving: 'сохраняется…',
-  saved: 'сохранено',
-  error: 'ошибка сохранения',
-};
-
-const SAVE_TONE: Record<SaveStatus, 'neutral' | 'accent' | 'success' | 'danger'> = {
-  idle: 'neutral',
-  saving: 'accent',
-  saved: 'success',
-  error: 'danger',
-};
-
-const formatDate = (value: string): string =>
-  /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').reverse().join('.') : value;
+import type { EstimateDetails } from '../estimateStore';
 
 interface EstimatePanelProps {
   estimate: Estimate;
   totals: EstimateTotals;
-  saveStatus: SaveStatus;
   lastRemoved: boolean;
   onQuantity: (lineId: string, quantity: number) => void;
   onPrice: (lineId: string, priceKopecks: number) => void;
@@ -64,7 +45,6 @@ interface EstimatePanelProps {
 export function EstimatePanel({
   estimate,
   totals,
-  saveStatus,
   lastRemoved,
   onQuantity,
   onPrice,
@@ -112,34 +92,24 @@ export function EstimatePanel({
     <div className="flex h-full min-h-0 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
         <div className="flex flex-col gap-3">
-          <Card className="shrink-0 px-3 py-2">
-            <div className="flex items-center gap-2">
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[0.8125rem] font-semibold text-ink">
-                  № {getEstimateNumber(estimate)} · {estimate.customer || 'заказчик не указан'}
-                </p>
-                <p className="text-[0.6875rem] text-subtle">{formatDate(estimate.date)}</p>
-              </div>
-              <Badge tone={SAVE_TONE[saveStatus]}>{SAVE_LABEL[saveStatus]}</Badge>
-              <Button
-                variant="secondary"
-                className="min-h-10 px-2.5 text-[0.75rem]"
-                onClick={() => setDetailsOpen(true)}
-              >
-                <Pencil className="h-4 w-4" />
-                Реквизиты
-              </Button>
-              <Button
-                variant="ghost"
-                aria-label="Действия со сметой"
-                className="size-11 shrink-0 px-0"
-                disabled={!estimate.items.length}
-                onClick={() => setClearOpen(true)}
-              >
-                <MoreHorizontal className="h-5 w-5" />
-              </Button>
-            </div>
-          </Card>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="secondary"
+              className="min-h-11 px-3 text-sm"
+              onClick={() => setDetailsOpen(true)}
+            >
+              <Pencil className="h-4 w-4" />
+              Реквизиты
+            </Button>
+            <IconButton
+              label="Очистить смету"
+              className="text-danger hover:bg-danger-soft"
+              disabled={!estimate.items.length}
+              onClick={() => setClearOpen(true)}
+            >
+              <Trash2 className="h-5 w-5" />
+            </IconButton>
+          </div>
 
           <Card className="shrink-0 p-3">
             <div className="min-w-0">

@@ -51,7 +51,7 @@ export interface Estimate {
 
 export function normalizeQuantity(value: number, min = 0.5): number {
   if (!Number.isFinite(value)) return min;
-  const rounded = Math.round(value * 2) / 2;
+  const rounded = Math.round(value * 100) / 100;
   return Math.max(min, rounded);
 }
 

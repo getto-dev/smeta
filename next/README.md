@@ -1,4 +1,4 @@
-# СметаПро 4.1.0
+# СметаПро 4.1.3
 Новая версия приложения для строительных смет: офлайн-каталог, быстрый поиск, смета со скидкой, PDF и HTML-бэкап. Работает как **PWA** на GitHub Pages и как **Android-приложение** (Capacitor). Старая версия 2.3.1 осталась в корне репозитория как запасной вариант.
 
 ![Светлая тема](docs/redesign-home.png)
@@ -16,7 +16,7 @@
 - обновление каталога с GitHub с версией, проверкой и откатом на встроенную базу;
 - выбор темы «Авто / Светлая / Тёмная», выбор сохраняется;
 - PWA с явной плашкой обновления;
-- подписанный APK 4.1.0, старая синяя иконка и splash.
+- подписанный APK 4.1.3, старая синяя иконка и splash.
 
 ## Стек
 
@@ -72,9 +72,9 @@ cd android
 ./gradlew assembleRelease   # Windows: gradlew.bat
 ```
 
-Готовые файлы: [`artifacts/smetapro-4.1.0-release.apk`](artifacts/smetapro-4.1.0-release.apk) и [`artifacts/smetapro-4.1.0-debug.apk`](artifacts/smetapro-4.1.0-debug.apk).
+Готовые файлы: [`artifacts/smetapro-4.1.3-release.apk`](artifacts/smetapro-4.1.3-release.apk) и [`artifacts/smetapro-4.1.3-debug.apk`](artifacts/smetapro-4.1.3-debug.apk).
 
-- `appId`: `ru.smetapro.app`, `versionCode 40100`, `versionName 4.1.0`;
+- `appId`: `ru.smetapro.app`, `versionCode 40103`, `versionName 4.1.3`;
 - подпись — тем же ключом, что и 2.x, поэтому APK ставится поверх;
 - `android/keystore.properties`, `*.jks` и `local.properties` не коммитятся;
 - иконки и splash генерируются из `public/icon.svg` и `public/icon-foreground.svg`;
