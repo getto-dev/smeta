@@ -1,3 +1,4 @@
+import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
@@ -14,6 +15,11 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -33,8 +39,8 @@ export default defineConfig(({ mode }) => {
                 start_url: base,
                 scope: base,
                 display: 'standalone',
-                theme_color: '#f5f7f8',
-                background_color: '#f5f7f8',
+                theme_color: '#ffffff',
+                background_color: '#ffffff',
                 categories: ['business', 'productivity'],
                 icons: [
                   { src: `${base}pwa-192x192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },

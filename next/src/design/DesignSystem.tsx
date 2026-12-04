@@ -284,7 +284,7 @@ export function DesignSystem() {
           </div>
         </Block>
 
-        <Block title="Типографика" hint="Golos Text для интерфейса, JetBrains Mono для чисел и сумм.">
+        <Block title="Типографика" hint="Inter для интерфейса, JetBrains Mono для чисел и сумм.">
           <Card className="space-y-4 p-5">
             <p className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-ink">
               Смета на монтаж

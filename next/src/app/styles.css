@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /*
  * Дизайн-токены. Темы переключаются атрибутом data-theme на <html>.
@@ -25,6 +26,26 @@
   --color-danger-soft: var(--c-danger-soft);
   --color-warning: var(--c-warning);
   --color-warning-soft: var(--c-warning-soft);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-numeric);
   --radius-card: var(--r-card);
@@ -36,29 +57,29 @@
 /* 1. «Тихий холод» — прохладная светлая тема, читается на солнце. */
 :root,
 [data-theme="paper"] {
-  --c-canvas: #f5f7f8;
-  --c-surface: #fbfcfc;
+  --c-canvas: #ffffff;
+  --c-surface: #ffffff;
   --c-raised: #ffffff;
-  --c-sunken: #e9edef;
-  --c-ink: #151a1d;
-  --c-muted: #536068;
-  --c-subtle: #65727a;
-  --c-line: #d8e0e4;
-  --c-line-strong: #b5c1c7;
-  --c-accent: #0f6b78;
+  --c-sunken: #f5f5f5;
+  --c-ink: #0a0a0a;
+  --c-muted: #737373;
+  --c-subtle: #8a8a8a;
+  --c-line: #e5e5e5;
+  --c-line-strong: #d4d4d4;
+  --c-accent: #4f46e5;
   --c-accent-ink: #ffffff;
-  --c-accent-strong: #0a4a54;
-  --c-accent-soft: #dcf0f2;
+  --c-accent-strong: #4338ca;
+  --c-accent-soft: #e0e7ff;
   --c-success: #1f6b47;
   --c-success-soft: #ddefe5;
-  --c-danger: #a32a1d;
-  --c-danger-soft: #f9e2de;
+  --c-danger: #ef4444;
+  --c-danger-soft: #fee2e2;
   --c-warning: #7a4a00;
   --c-warning-soft: #f7ecd2;
-  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 18px;
-  --r-control: 12px;
+  --r-card: 10px;
+  --r-control: 8px;
   --sh-card: 0 1px 0 rgb(21 26 29 / 4%), 0 10px 30px rgb(21 26 29 / 7%);
   --sh-pop: 0 24px 60px rgb(21 26 29 / 18%);
   --grid-image: none;
@@ -66,29 +87,29 @@
 
 /* 2. «Тихая ночь» — та же логика, но для тёмного времени. */
 [data-theme="dusk"] {
-  --c-canvas: #101619;
-  --c-surface: #161e22;
-  --c-raised: #1e272c;
-  --c-sunken: #0a0f12;
-  --c-ink: #e6edf0;
-  --c-muted: #aab7be;
-  --c-subtle: #88969e;
-  --c-line: #232c31;
-  --c-line-strong: #3d4a51;
-  --c-accent: #6ed6df;
-  --c-accent-ink: #062327;
-  --c-accent-strong: #a7f0f4;
-  --c-accent-soft: #143137;
+  --c-canvas: #0a0a0a;
+  --c-surface: #262626;
+  --c-raised: #404040;
+  --c-sunken: #171717;
+  --c-ink: #fafafa;
+  --c-muted: #a3a3a3;
+  --c-subtle: #8a8a8a;
+  --c-line: rgb(255 255 255 / 10%);
+  --c-line-strong: rgb(255 255 255 / 18%);
+  --c-accent: #4338ca;
+  --c-accent-ink: #eef2ff;
+  --c-accent-strong: #818cf8;
+  --c-accent-soft: #1e1b4b;
   --c-success: #7fd3aa;
   --c-success-soft: #173128;
-  --c-danger: #ff9e94;
-  --c-danger-soft: #3a1b18;
+  --c-danger: #f87171;
+  --c-danger-soft: #3f1d1d;
   --c-warning: #ffd08a;
   --c-warning-soft: #3a2b12;
-  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 18px;
-  --r-control: 12px;
+  --r-card: 10px;
+  --r-control: 8px;
   --sh-card: 0 1px 0 rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 35%);
   --sh-pop: 0 24px 60px rgb(0 0 0 / 55%);
   --grid-image: none;
@@ -115,7 +136,7 @@
   --c-danger-soft: #351715;
   --c-warning: #ffc857;
   --c-warning-soft: #33260f;
-  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --r-card: 10px;
   --r-control: 8px;
@@ -145,15 +166,39 @@
   --c-danger-soft: #351a22;
   --c-warning: #ffc861;
   --c-warning-soft: #33280f;
-  --font-ui: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, sans-serif;
   --font-numeric: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  --r-card: 6px;
-  --r-control: 4px;
+  --r-card: 10px;
+  --r-control: 8px;
   --sh-card: 0 0 0 1px rgb(60 200 255 / 6%), 0 12px 30px rgb(0 0 0 / 50%);
   --sh-pop: 0 24px 60px rgb(0 0 0 / 65%);
   --grid-image:
     linear-gradient(rgb(60 200 255 / 5%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(60 200 255 / 5%) 1px, transparent 1px);
+}
+
+:root {
+  --background: var(--c-canvas);
+  --foreground: var(--c-ink);
+  --card: var(--c-surface);
+  --card-foreground: var(--c-ink);
+  --popover: var(--c-surface);
+  --popover-foreground: var(--c-ink);
+  --primary: var(--c-accent);
+  --primary-foreground: var(--c-accent-ink);
+  --secondary: var(--c-sunken);
+  --secondary-foreground: var(--c-ink);
+  --muted: var(--c-sunken);
+  --muted-foreground: var(--c-muted);
+  --accent: var(--c-sunken);
+  --accent-foreground: var(--c-ink);
+  --destructive: var(--c-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--c-line);
+  --input: var(--c-line);
+  --ring: var(--c-accent);
+  --radius: 0.625rem;
+  --font-heading: var(--font-ui);
 }
 
 html {

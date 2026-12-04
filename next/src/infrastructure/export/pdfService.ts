@@ -17,6 +17,10 @@ const PRICE_LEFT = 435;
 const PRICE_RIGHT = 495;
 const TABLE_RIGHT = 555;
 
+const QTY_CENTER = (QTY_LEFT + PRICE_LEFT) / 2;
+const PRICE_CENTER = (PRICE_LEFT + PRICE_RIGHT) / 2;
+const TOTAL_CENTER = (PRICE_RIGHT + TABLE_RIGHT) / 2;
+
 const BLUE = rgb(46 / 255, 143 / 255, 216 / 255);
 const INK = rgb(31 / 255, 41 / 255, 48 / 255);
 const MUTED = rgb(105 / 255, 117 / 255, 124 / 255);
@@ -58,6 +62,10 @@ const quantity = (value: number): string => String(value).replace('.', ',');
 
 function rightX(font: PDFFont, text: string, size: number, right: number): number {
   return right - font.widthOfTextAtSize(text, size);
+}
+
+function centerX(font: PDFFont, text: string, size: number, center: number): number {
+  return center - font.widthOfTextAtSize(text, size) / 2;
 }
 
 function fitObject(font: PDFFont, value: string): string {
@@ -138,9 +146,9 @@ export async function buildEstimatePdf(
 
   const drawTableHeader = (label: string) => {
     text(page, label, MARGIN, y, 9.2, MUTED);
-    text(page, 'Кол.', QTY_LEFT, y, 8.2, MUTED);
-    text(page, 'Цена', PRICE_LEFT, y, 8.2, MUTED);
-    text(page, 'Всего', rightX(font, 'Всего', 8.2, TABLE_RIGHT), y, 8.2, MUTED);
+    text(page, 'Кол.', centerX(font, 'Кол.', 8.2, QTY_CENTER), y, 8.2, MUTED);
+    text(page, 'Цена', centerX(font, 'Цена', 8.2, PRICE_CENTER), y, 8.2, MUTED);
+    text(page, 'Всего', centerX(font, 'Всего', 8.2, TOTAL_CENTER), y, 8.2, MUTED);
     page.drawLine({
       start: { x: MARGIN, y: y - 7 },
       end: { x: TABLE_RIGHT, y: y - 7 },
@@ -169,9 +177,9 @@ export async function buildEstimatePdf(
       const sum = money(Math.round(line.price * line.quantity));
       const valueY = y - 10;
 
-      text(page, qty, QTY_LEFT, valueY, 9.5, INK);
-      text(page, price, rightX(font, price, 9.5, PRICE_RIGHT), valueY, 9.5, INK);
-      text(page, sum, rightX(font, sum, 9.5, TABLE_RIGHT), valueY, 9.5, INK);
+      text(page, qty, centerX(font, qty, 9.5, QTY_CENTER), valueY, 9.5, INK);
+      text(page, price, centerX(font, price, 9.5, PRICE_CENTER), valueY, 9.5, INK);
+      text(page, sum, centerX(font, sum, 9.5, TOTAL_CENTER), valueY, 9.5, INK);
 
       y -= rowHeight;
     }
@@ -213,7 +221,7 @@ export async function buildEstimatePdf(
   y -= 4;
   text(page, 'ИТОГО К ОПЛАТЕ:', boxX, y, 9.5, MUTED);
   const total = money(summaryTotal);
-  text(page, total, rightX(font, total, 17, TABLE_RIGHT), y - 5, 17, BLUE);
+  text(page, total, rightX(font, total, 9.5, TABLE_RIGHT), y, 9.5, BLUE);
 
   const bytes = await pdf.save();
   return { bytes, fileName: `Smeta_${number}.pdf` };

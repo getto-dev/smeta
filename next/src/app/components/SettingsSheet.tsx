@@ -206,9 +206,9 @@ export function SettingsSheet({
             <Sun className="mt-0.5 h-5 w-5 text-subtle" />
             <Moon className="mt-0.5 h-5 w-5 text-subtle" />
             <p className="text-[0.8125rem] leading-5 text-muted">
-              «Тихий холод» днём, «Тихая ночь» — автоматически при тёмной теме системы. Сейчас:{' '}
+              «Светлая тема» днём, «Тёмная тема» — автоматически при тёмной теме системы. Сейчас:{' '}
               <span className="font-semibold text-ink">
-                {document.documentElement.dataset.theme === 'dusk' ? 'Тихая ночь' : 'Тихий холод'}
+                {document.documentElement.dataset.theme === 'dusk' ? 'Тёмная тема' : 'Светлая тема'}
               </span>
               .
             </p>

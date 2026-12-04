@@ -1,7 +1,7 @@
-# СметаПро 3.4.0
+# СметаПро 3.5.1
 Новая версия приложения для строительных смет: офлайн-каталог, быстрый поиск, смета со скидкой, PDF и HTML-бэкап. Работает как **PWA** на GitHub Pages и как **Android-приложение** (Capacitor). Старая версия 2.3.1 осталась в корне репозитория как запасной вариант.
 
-![Тихий холод](docs/android-light.png)
+![Светлая тема](docs/preset-b-light.png)
 
 ## Что умеет
 
@@ -14,9 +14,9 @@
 - векторный PDF на Golos Text и JetBrains Mono, кириллица и ₽;
 - автономный HTML-бэкап и восстановление (JSON внутри);
 - обновление каталога с GitHub с версией, проверкой и откатом на встроенную базу;
-- «Тихий холод» днём и «Тихая ночь» автоматически по системной теме;
+- «Светлая тема» днём и «Тёмная тема» автоматически по системной теме;
 - PWA с явной плашкой обновления;
-- подписанный APK 3.4.0, старая синяя иконка и splash.
+- подписанный APK 3.5.1, старая синяя иконка и splash.
 
 ## Стек
 
@@ -26,6 +26,8 @@
 | Vite | 8.4.1 |
 | TypeScript strict | 7.0.2 |
 | Tailwind CSS | 4.3.5 |
+| UI | Base UI + shadcn preset Nova/Indigo |
+| Шрифт | Inter |
 | Dexie | 4.4.7 |
 | Zod | 4.6.7 |
 | Zustand | 5.1.0 |
@@ -70,9 +72,9 @@ cd android
 ./gradlew assembleRelease   # Windows: gradlew.bat
 ```
 
-Готовые файлы: [`artifacts/smetapro-3.4.0-release.apk`](artifacts/smetapro-3.4.0-release.apk) и [`artifacts/smetapro-3.4.0-debug.apk`](artifacts/smetapro-3.4.0-debug.apk).
+Готовые файлы: [`artifacts/smetapro-3.5.1-release.apk`](artifacts/smetapro-3.5.1-release.apk) и [`artifacts/smetapro-3.5.1-debug.apk`](artifacts/smetapro-3.5.1-debug.apk).
 
-- `appId`: `ru.smetapro.app`, `versionCode 30400`, `versionName 3.4.0`;
+- `appId`: `ru.smetapro.app`, `versionCode 30501`, `versionName 3.5.1`;
 - подпись — тем же ключом, что и 2.x, поэтому APK ставится поверх;
 - `android/keystore.properties`, `*.jks` и `local.properties` не коммитятся;
 - иконки и splash генерируются из `public/icon.svg` и `public/icon-foreground.svg`;

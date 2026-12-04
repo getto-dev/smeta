@@ -3,8 +3,8 @@ import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 export type ThemeId = 'paper' | 'dusk' | 'graphite' | 'blueprint';
 
 export const THEME_COLORS: Record<ThemeId, string> = {
-  paper: '#f5f7f8',
-  dusk: '#101619',
+  paper: '#ffffff',
+  dusk: '#0a0a0a',
   graphite: '#0a0c0f',
   blueprint: '#05141f',
 };
@@ -37,7 +37,7 @@ export function applyTheme(theme: ThemeId): void {
 
 let stopWatching: (() => void) | null = null;
 
-/** Следит за системной темой: светлая — «Тихий холод», тёмная — «Тихая ночь». */
+/** Следит за системной темой: светлая — «Светлая тема», тёмная — «Тёмная тема». */
 export function watchSystemTheme(): () => void {
   if (stopWatching) return stopWatching;
 

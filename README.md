@@ -1,6 +1,6 @@
 # СметаПро
 
-Актуальная версия — **3.4.0** в папке [`next/`](next/README.md): React 19, Vite 8, TypeScript 7, Dexie 4, поиск-first компоновка, темы «Тихий холод / Тихая ночь», поиск с подсказками, Base UI, Sonner, rem-типографика, старая синяя иконка, PDF по образцу «СЧЕТ», HTML-бэкап, обновление каталога и Android APK.
+Актуальная версия — **3.5.1** в папке [`next/`](next/README.md): React 19, Vite 8, TypeScript 7, Dexie 4, поиск-first компоновка, shadcn preset Nova/Indigo, поиск с подсказками, Base UI, Sonner, rem-типографика, старая синяя иконка, PDF по образцу «СЧЕТ», HTML-бэкап, обновление каталога и Android APK.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | Дизайн | [next/DESIGN.md](next/DESIGN.md) |
 | Изменения | [next/CHANGELOG.md](next/CHANGELOG.md) |
 | QA | [next/QA.md](next/QA.md) |
-| APK | [next/artifacts/smetapro-3.4.0-release.apk](next/artifacts/smetapro-3.4.0-release.apk) |
+| APK | [next/artifacts/smetapro-3.5.1-release.apk](next/artifacts/smetapro-3.5.1-release.apk) |
 
 ```bash
 cd next
